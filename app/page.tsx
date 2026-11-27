@@ -95,16 +95,10 @@ export default function Home() {
   return (
     <ToastProvider>
       <SmoothScroll>
-        <div className="min-h-screen w-full bg-[#F8F9FA] dark:bg-[#07080B] text-[#09090B] dark:text-[#EDEDED] font-sans antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black flex flex-col items-center relative overflow-x-hidden">
+        <div className="min-h-screen w-full bg-[#FAFAFA] dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] font-sans antialiased selection:bg-amber-500/20 selection:text-[#09090B] dark:selection:text-white flex flex-col items-center relative overflow-x-hidden">
         
-        {/* ── TECHNICAL DOT GRID & LINEAR AMBIENT GRADIENT MESH ── */}
-        <div className="fixed inset-0 bg-[radial-gradient(#D1D5DB_1px,transparent_1px)] dark:bg-[radial-gradient(#232733_1px,transparent_1px)] [background-size:24px_24px] opacity-40 dark:opacity-35 pointer-events-none -z-10" />
-        
-        {/* Soft Ambient Multi-Color Gradient Orbs */}
-        <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[1100px] h-[550px] bg-[radial-gradient(ellipse_at_top,rgba(6,182,212,0.08),transparent_70%)] pointer-events-none -z-10" />
-        <div className="fixed top-[450px] right-[-150px] w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(244,63,94,0.06),transparent_65%)] pointer-events-none -z-10" />
-        <div className="fixed top-[1100px] left-[-150px] w-[650px] h-[650px] bg-[radial-gradient(circle,rgba(168,85,247,0.05),transparent_65%)] pointer-events-none -z-10" />
-        <div className="fixed top-[1800px] right-[-100px] w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(16,185,129,0.05),transparent_65%)] pointer-events-none -z-10" />
+        {/* ── SUBTLE NEUTRAL CANVAS TEXTURE (ZERO RADIAL GLOWS / GRADIENTS) ── */}
+        <div className="fixed inset-0 bg-[radial-gradient(#E4E4E7_1px,transparent_1px)] dark:bg-[radial-gradient(#1E1E24_1px,transparent_1px)] [background-size:24px_24px] opacity-35 dark:opacity-30 pointer-events-none -z-10" />
 
         {/* ── ON-SCREEN TACTILE CEILING PULL-CORD LAMP (GLOBAL THEME SWITCHER) ── */}
         <div
@@ -173,10 +167,10 @@ export default function Home() {
         <a
           href="#intro"
           onClick={playClick}
-          className="fixed bottom-5 right-5 z-40 p-2.5 rounded-full bg-black text-white dark:bg-white dark:text-black shadow-lg hover:scale-110 active:scale-95 transition-all cursor-pointer"
+          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
           title="Scroll to Top"
         >
-          <ArrowUp size={15} />
+          <ArrowUp size={16} />
         </a>
       )}
 

@@ -89,46 +89,39 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
         onFlippedChange={setFlipped}
         label="Sajal Malhotra Engineering Credential ID Badge"
         className="w-full aspect-[4/5.4] group/flick"
-        faceClassName="bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] rounded-2xl p-2.5 shadow-sm overflow-hidden flex flex-col justify-between"
+        faceClassName="bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] rounded-2xl p-3 shadow-xs overflow-hidden flex flex-col justify-between"
         front={
           <div className="w-full h-full flex flex-col justify-between">
-            {/* Top Lanyard Notch Slot */}
-            <div className="w-full flex items-center justify-between px-1 pt-0.5 pb-2">
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                <span>ID // NITJ-29</span>
+            {/* Top Minimal Header */}
+            <div className="w-full flex items-center justify-between px-1 pb-2">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+                <span>NITJ &apos;29</span>
               </div>
-              <div className="w-12 h-1.5 rounded-full bg-[#E2E4E8] dark:bg-[#27272A] border border-black/5 dark:border-white/5" />
               <button
                 type="button"
                 data-no-flip
                 onClick={toggleFlip}
-                className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono text-[#71717A] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 transition-colors cursor-pointer"
-                title="Flip to view engineering dossier card"
+                className="flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-mono text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
+                title="Flip to view contact dossier"
               >
                 <span>FLIP</span>
-                <RotateCw size={9} />
+                <RotateCw size={10} />
               </button>
             </div>
 
-            {/* Portrait Photo Container with Viewfinder Accents */}
-            <div className="relative w-full aspect-[4/4.8] rounded-xl overflow-hidden bg-[#0A0B0E] border border-black/5 dark:border-white/10 group">
-              {/* Corner Viewfinder Marks */}
-              <span className="absolute top-1.5 left-1.5 w-2 h-2 border-t-2 border-l-2 border-white/60 z-10 pointer-events-none" />
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 border-t-2 border-r-2 border-white/60 z-10 pointer-events-none" />
-              <span className="absolute bottom-1.5 left-1.5 w-2 h-2 border-b-2 border-l-2 border-white/60 z-10 pointer-events-none" />
-              <span className="absolute bottom-1.5 right-1.5 w-2 h-2 border-b-2 border-r-2 border-white/60 z-10 pointer-events-none" />
-
+            {/* Clean Portrait Photo Frame (No Viewfinder Overlays) */}
+            <div className="relative w-full aspect-[4/4.8] rounded-xl overflow-hidden bg-[#09090B] border border-black/10 dark:border-white/10 group">
               <img
-                src={getAssetPath('/avatar.png')}
+                src={getAssetPath('/avatar.jpg')}
                 alt={profile.name}
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"
-                className="w-full h-full object-cover object-[center_25%] contrast-[1.03] group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+                className="w-full h-full object-cover object-center group-hover:scale-[1.03] transition-transform duration-500 pointer-events-none"
               />
 
-              {/* Photo Zoom Overlay Button */}
+              {/* Subtle Photo Zoom Trigger */}
               <button
                 type="button"
                 data-no-flip
@@ -138,127 +131,126 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
                   onOpenPhotoZoom();
                 }}
                 onMouseEnter={playHover}
-                className="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
-                title="Click to zoom portrait"
+                className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer"
+                title="Click to enlarge portrait"
               >
-                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/95 text-black text-xs font-mono font-bold shadow-lg">
+                <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white text-black text-xs font-mono font-semibold shadow-md">
                   <Maximize2 size={12} />
-                  <span>Zoom Portrait</span>
+                  <span>View Portrait</span>
                 </div>
               </button>
             </div>
 
             {/* Clean Footer Caption */}
-            <div className="pt-2 px-1 flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+            <div className="pt-3 px-1 flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
               <div className="flex flex-col">
-                <span className="font-semibold font-sans text-xs text-[#09090B] dark:text-white leading-tight">
+                <span className="font-semibold font-sans text-sm text-[#09090B] dark:text-white leading-tight">
                   Sajal Malhotra
                 </span>
-                <span className="text-[10px] text-[#71717A] dark:text-[#8E92A2]">
+                <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA]">
                   Jalandhar, India
                 </span>
               </div>
-              <span className="text-[9px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold border border-emerald-500/20">
-                ACTIVE
+              <span className="text-[11px] font-mono text-amber-600 dark:text-amber-500 font-medium">
+                B.Tech IT
               </span>
             </div>
           </div>
         }
         back={
           <div className="w-full h-full flex flex-col justify-between text-left font-mono">
-            {/* Top Lanyard Notch Slot */}
-            <div className="w-full flex items-center justify-between px-1 pt-0.5 pb-1 border-b border-[#E2E4E8] dark:border-[#22242B]">
-              <div className="flex items-center gap-1 text-[10px] font-bold text-[#09090B] dark:text-white tracking-wide">
-                <ShieldCheck size={11} className="text-emerald-500" />
-                <span>ENGINEERING DOSSIER</span>
+            {/* Top Minimal Header */}
+            <div className="w-full flex items-center justify-between px-1 pb-2 border-b border-[#E4E4E7] dark:border-[#27272A]">
+              <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#09090B] dark:text-white tracking-wide">
+                <ShieldCheck size={12} className="text-amber-600 dark:text-amber-500" />
+                <span>OPERATOR DOSSIER</span>
               </div>
               <button
                 type="button"
                 data-no-flip
                 onClick={toggleFlip}
-                className="flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] text-[#71717A] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white bg-black/5 dark:bg-white/5 transition-colors cursor-pointer"
+                className="flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white bg-black/5 dark:bg-white/5 transition-colors cursor-pointer"
                 title="Flip back to portrait"
               >
-                <span>FRONT</span>
-                <RotateCw size={9} />
+                <span>PHOTO</span>
+                <RotateCw size={10} />
               </button>
             </div>
 
             {/* Dossier Credential Fields */}
-            <div className="space-y-2 py-1 px-1 text-[11px]">
+            <div className="space-y-3 py-2 px-1 text-xs">
               <div>
-                <span className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#8E92A2] block">
-                  IDENTITY &amp; INSTITUTION
+                <span className="text-[11px] uppercase tracking-wider text-[#71717A] block">
+                  Identity &amp; Institution
                 </span>
-                <p className="font-sans font-semibold text-xs text-[#09090B] dark:text-white leading-snug">
+                <p className="font-sans font-semibold text-sm text-[#09090B] dark:text-white leading-snug mt-0.5">
                   Sajal Malhotra
                 </p>
-                <p className="text-[10.5px] text-[#52525B] dark:text-[#A1A1AA]">
-                  NIT Jalandhar · IT Class of &apos;29
+                <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
+                  NIT Jalandhar · IT &apos;29
                 </p>
               </div>
 
               <div>
-                <span className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#8E92A2] block">
-                  CORE SPECIALIZATION
+                <span className="text-[11px] uppercase tracking-wider text-[#71717A] block">
+                  Focus Areas
                 </span>
-                <div className="flex flex-wrap gap-1 mt-0.5">
-                  <span className="px-1.5 py-0.5 rounded text-[9.5px] bg-[#F4F4F6] dark:bg-[#1A1C23] text-[#09090B] dark:text-[#D4D4D8] border border-[#E2E4E8] dark:border-[#2B2D38]">
-                    Distributed Systems
+                <div className="flex flex-wrap gap-1.5 mt-1">
+                  <span className="px-2 py-0.5 rounded-md text-[11px] bg-[#F4F4F5] dark:bg-[#18181B] text-[#09090B] dark:text-[#EDEDED] border border-[#E4E4E7] dark:border-[#27272A]">
+                    Systems
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9.5px] bg-[#F4F4F6] dark:bg-[#1A1C23] text-[#09090B] dark:text-[#D4D4D8] border border-[#E2E4E8] dark:border-[#2B2D38]">
+                  <span className="px-2 py-0.5 rounded-md text-[11px] bg-[#F4F4F5] dark:bg-[#18181B] text-[#09090B] dark:text-[#EDEDED] border border-[#E4E4E7] dark:border-[#27272A]">
                     Applied ML
                   </span>
-                  <span className="px-1.5 py-0.5 rounded text-[9.5px] bg-[#F4F4F6] dark:bg-[#1A1C23] text-[#09090B] dark:text-[#D4D4D8] border border-[#E2E4E8] dark:border-[#2B2D38]">
-                    WebRTC Mesh
+                  <span className="px-2 py-0.5 rounded-md text-[11px] bg-[#F4F4F5] dark:bg-[#18181B] text-[#09090B] dark:text-[#EDEDED] border border-[#E4E4E7] dark:border-[#27272A]">
+                    WebRTC
                   </span>
                 </div>
               </div>
 
               <div>
-                <span className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#8E92A2] block">
-                  CANONICAL RELAY
+                <span className="text-[11px] uppercase tracking-wider text-[#71717A] block">
+                  Direct Contact
                 </span>
-                <div className="space-y-0.5 text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
-                  <div className="flex items-center gap-1 truncate">
-                    <Mail size={10} className="shrink-0 text-[#71717A]" />
+                <div className="space-y-1 text-[11px] text-[#52525B] dark:text-[#A1A1AA] mt-1">
+                  <div className="flex items-center gap-1.5 truncate">
+                    <Mail size={11} className="shrink-0 text-[#71717A]" />
                     <span className="truncate">malhotrasajal243@gmail.com</span>
                   </div>
-                  <div className="flex items-center gap-1">
-                    <Phone size={10} className="shrink-0 text-[#71717A]" />
+                  <div className="flex items-center gap-1.5">
+                    <Phone size={11} className="shrink-0 text-[#71717A]" />
                     <span>+91 62845 96119</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Quick-Action Relay Bar */}
-            <div className="pt-1.5 px-1 border-t border-[#E2E4E8] dark:border-[#22242B] space-y-1.5">
-              <div className="flex items-center justify-between text-[8.5px] text-[#71717A] dark:text-[#8E92A2]">
-                <span>KEY: NITJ-SM-2029</span>
-                <span className="flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
-                  <CheckCircle2 size={9} />
-                  <span>VERIFIED</span>
+            {/* Action Bar */}
+            <div className="pt-2 px-1 border-t border-[#E4E4E7] dark:border-[#27272A] space-y-2">
+              <div className="flex items-center justify-between text-[11px] text-[#71717A]">
+                <span>ID: NITJ-SM-2029</span>
+                <span className="flex items-center gap-1 text-amber-600 dark:text-amber-500 font-medium">
+                  <CheckCircle2 size={11} />
+                  <span>Verified</span>
                 </span>
               </div>
 
-              {/* Action Buttons */}
-              <div className="grid grid-cols-2 gap-1.5">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   data-no-flip
                   onClick={handleCopyEmail}
-                  className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-black/5 hover:bg-black/10 dark:bg-white/5 dark:hover:bg-white/10 text-[#09090B] dark:text-white border border-[#E2E4E8] dark:border-[#27272A] text-[10px] font-mono font-medium transition-colors cursor-pointer active:scale-95"
+                  className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg bg-[#F4F4F5] hover:bg-[#E4E4E7] dark:bg-[#18181B] dark:hover:bg-[#27272A] text-[#09090B] dark:text-white border border-[#E4E4E7] dark:border-[#27272A] text-[11px] font-mono font-medium transition-colors cursor-pointer"
                   title="Copy email to clipboard"
                 >
                   {copiedEmail ? (
                     <>
-                      <Check size={11} className="text-emerald-500" />
-                      <span className="text-emerald-600 dark:text-emerald-400 font-semibold">COPIED</span>
+                      <Check size={12} className="text-amber-600 dark:text-amber-500" />
+                      <span className="text-amber-600 dark:text-amber-500 font-semibold">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy size={11} className="text-[#71717A] dark:text-[#A1A1AA]" />
+                      <Copy size={12} className="text-[#71717A]" />
                       <span>Copy Email</span>
                     </>
                   )}
@@ -268,11 +260,11 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
                   type="button"
                   data-no-flip
                   onClick={handleDownloadVCard}
-                  className="flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg bg-black text-white dark:bg-white dark:text-black hover:opacity-90 text-[10px] font-mono font-semibold transition-opacity cursor-pointer active:scale-95 shadow-2xs"
+                  className="flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] hover:opacity-90 text-[11px] font-mono font-semibold transition-opacity cursor-pointer"
                   title="Download vCard contact"
                 >
-                  <UserPlus size={11} />
-                  <span>Save Contact</span>
+                  <UserPlus size={12} />
+                  <span>vCard</span>
                 </button>
               </div>
             </div>

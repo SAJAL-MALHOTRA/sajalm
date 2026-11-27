@@ -241,12 +241,12 @@ export default function SocialsAndGithubCalendar() {
       </div>
 
       {/* ── GITHUB ACTIVITY FULL-WIDTH CARD (ZERO LAYOUT SHIFT, ZERO FLICKER) ── */}
-      <div className="w-full p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#121316] border border-[#E2E4E8] dark:border-[#22242B] flex flex-col justify-between gap-3.5 shadow-2xs">
+      <div className="w-full p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] flex flex-col justify-between gap-4 shadow-2xs">
         <div className="flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
-          <span className="font-bold text-[#09090B] dark:text-[#EDEDED] text-sm font-sans">
+          <span className="font-semibold text-[#09090B] dark:text-[#FAFAFA] text-sm font-sans">
             GitHub Annual Contributions
           </span>
-          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+          <span className="text-xs font-medium text-amber-600 dark:text-amber-500 font-mono">
             {data.total} contributions in the last year
           </span>
         </div>
@@ -263,13 +263,12 @@ export default function SocialsAndGithubCalendar() {
           </div>
         </div>
 
-        {/* Stable Telemetry Footer (Fixed-height status line that eliminates popups & flickering) */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA] pt-2.5 border-t border-[#ECEEF2] dark:border-white/5 gap-2">
-          {/* Real-time Inspected Date Line */}
+        {/* Stable Telemetry Footer */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] pt-3 border-t border-[#E4E4E7] dark:border-[#27272A] gap-2">
           <div className="h-5 flex items-center text-xs">
             {inspectedDay ? (
-              <span className="text-[#09090B] dark:text-white font-medium flex items-center gap-1.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span className="text-[#09090B] dark:text-white font-medium flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
                 <span>
                   {inspectedDay.count === 0
                     ? `No contributions recorded on ${formatDate(inspectedDay.date)}`
@@ -278,7 +277,7 @@ export default function SocialsAndGithubCalendar() {
               </span>
             ) : (
               <span className="text-[#71717A] dark:text-[#A1A1AA]">
-                Hover or tap any date block to inspect telemetry
+                Hover or tap any date block to inspect activity
               </span>
             )}
           </div>

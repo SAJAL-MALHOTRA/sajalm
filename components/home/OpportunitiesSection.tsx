@@ -18,16 +18,17 @@ export default function OpportunitiesSection() {
   const { playClick, playHover } = useSound();
 
   return (
-    <section id="contact" className="w-full max-w-[1020px] mx-auto py-8 text-left select-none space-y-6">
+    <section id="contact" className="w-full max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
       
       {/* ── SECTION HEADER ── */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E2E4E8] dark:border-[#22242A] pb-3 gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E4E4E7] dark:border-[#27272A] pb-4 gap-4">
         <div className="space-y-1">
-          <div className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest font-semibold">
-            05 // CONTACT &amp; OPPORTUNITIES
+          <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            <span>05 // Contact</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#09090B] dark:text-white tracking-tight">
-            Have something interesting in mind?
+          <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            Let&apos;s build together.
           </h2>
         </div>
 
@@ -37,36 +38,36 @@ export default function OpportunitiesSection() {
       </div>
 
       <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] font-sans leading-relaxed max-w-2xl">
-        I&apos;m interested in engineering challenges, applied ML, research, and building products with people who care about the details.
+        Open to software engineering and applied ML internships for Winter &apos;26 and Summer &apos;27.
       </p>
 
-      {/* ── TWO PRIMARY PATHS: ENGINEERING & VERIFIED ASSETS ── */}
+      {/* ── TWO PRIMARY PATHS ── */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         
-        {/* Path 1: Engineering Opportunities */}
-        <SpotlightCard className="p-5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] space-y-4 shadow-2xs flex flex-col justify-between hover:border-black/30 dark:hover:border-white/30 transition-all">
+        {/* Path 1: Direct Collaboration */}
+        <SpotlightCard className="p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-4 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[9.5px] font-mono text-[#71717A] uppercase font-bold">
-              <span>01 // DIRECT COLLABORATION</span>
-              <span className="text-emerald-600 dark:text-emerald-400">● OPEN TO OPPORTUNITIES</span>
+            <div className="flex items-center justify-between text-xs font-mono text-[#71717A] uppercase font-medium">
+              <span>Direct Contact</span>
+              <span className="text-amber-600 dark:text-amber-500 font-medium">Available</span>
             </div>
 
-            <h3 className="text-base font-bold text-[#09090B] dark:text-white font-sans">
+            <h3 className="text-base font-semibold text-[#09090B] dark:text-white font-sans">
               Engineering Opportunities
             </h3>
 
-            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
-              Software engineering, applied ML, and research collaborations. Open to Winter &apos;26 and Summer &apos;27 opportunities, co-ops, and high-impact engineering roles where performance and architecture matter.
+            <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
+              Software engineering, real-time systems, and applied ML research collaborations.
             </p>
           </div>
 
           {/* Email & Phone Contact Relays */}
-          <div className="space-y-2 pt-3 border-t border-[#ECEEF2] dark:border-white/10 font-mono text-xs">
-            <div className="flex items-center gap-1.5">
+          <div className="space-y-2 pt-4 border-t border-[#E4E4E7] dark:border-[#27272A] font-mono text-xs">
+            <div className="flex items-center gap-2">
               <a
                 href={`mailto:${profile.email}`}
                 onClick={playClick}
-                className="flex-1 p-2.5 rounded-lg bg-[#F9F9FB] hover:bg-[#F1F2F5] dark:bg-[#16171B] dark:hover:bg-[#1F2127] border border-[#E2E4E8] dark:border-[#22242B] text-[#09090B] dark:text-white flex items-center gap-2 transition-colors cursor-pointer min-w-0"
+                className="flex-1 p-2.5 rounded-lg bg-[#FAFAFA] hover:bg-[#F4F4F5] dark:bg-[#18181B] dark:hover:bg-[#27272A] border border-[#E4E4E7] dark:border-[#27272A] text-[#09090B] dark:text-white flex items-center gap-2 transition-colors cursor-pointer min-w-0"
                 title="Send Email"
               >
                 <Mail size={13} className="text-[#71717A] shrink-0" />
@@ -81,11 +82,11 @@ export default function OpportunitiesSection() {
               />
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               <a
                 href={`tel:${profile.phone}`}
                 onClick={playClick}
-                className="flex-1 p-2.5 rounded-lg bg-[#F9F9FB] hover:bg-[#F1F2F5] dark:bg-[#16171B] dark:hover:bg-[#1F2127] border border-[#E2E4E8] dark:border-[#22242B] text-[#09090B] dark:text-white flex items-center gap-2 transition-colors cursor-pointer min-w-0"
+                className="flex-1 p-2.5 rounded-lg bg-[#FAFAFA] hover:bg-[#F4F4F5] dark:bg-[#18181B] dark:hover:bg-[#27272A] border border-[#E4E4E7] dark:border-[#27272A] text-[#09090B] dark:text-white flex items-center gap-2 transition-colors cursor-pointer min-w-0"
                 title="Call Phone"
               >
                 <Phone size={13} className="text-[#71717A] shrink-0" />
@@ -100,27 +101,27 @@ export default function OpportunitiesSection() {
               />
             </div>
 
-            <div className="pt-1.5 text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] flex items-center justify-between">
-              <span>LOCATION: JALANDHAR, PUNJAB</span>
-              <span>NIT JALANDHAR &apos;29</span>
+            <div className="pt-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] flex items-center justify-between">
+              <span>Jalandhar, Punjab</span>
+              <span>NIT Jalandhar &apos;29</span>
             </div>
           </div>
         </SpotlightCard>
 
         {/* Path 2: Selected Assets */}
-        <SpotlightCard className="p-5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] space-y-4 shadow-2xs flex flex-col justify-between hover:border-black/30 dark:hover:border-white/30 transition-all">
+        <SpotlightCard className="p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-4 flex flex-col justify-between hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors">
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[9.5px] font-mono text-[#71717A] uppercase font-bold">
-              <span>02 // VERIFIED ASSETS</span>
-              <ShieldCheck size={13} className="text-blue-500" />
+            <div className="flex items-center justify-between text-xs font-mono text-[#71717A] uppercase font-medium">
+              <span>Documents &amp; Links</span>
+              <ShieldCheck size={14} className="text-amber-600 dark:text-amber-500" />
             </div>
 
-            <h3 className="text-base font-bold text-[#09090B] dark:text-white font-sans">
-              Selected Assets &amp; Profiles
+            <h3 className="text-base font-semibold text-[#09090B] dark:text-white font-sans">
+              Resume &amp; Profiles
             </h3>
 
-            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
-              Download the latest engineering curriculum vitae, explore open-source system repositories, or connect across verified professional networks.
+            <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
+              Download the latest resume PDF or connect on GitHub and LinkedIn.
             </p>
           </div>
 

@@ -161,7 +161,7 @@ export default function FieldConsole({
 
                   {/* Fully Colored Profile Picture */}
                   <img
-                    src={getAssetPath('/avatar.png')}
+                    src={getAssetPath('/avatar.jpg')}
                     alt={profile.name}
                     className="w-full h-full object-cover object-top contrast-[1.03] brightness-100 group-hover:scale-105 transition-transform duration-300"
                   />
@@ -829,7 +829,7 @@ export default function FieldConsole({
 
                 {/* Natural Full Color Portrait */}
                 <img
-                  src={getAssetPath('/avatar.png')}
+                  src={getAssetPath('/avatar.jpg')}
                   alt={profile.name}
                   className="w-full h-full object-cover object-top contrast-[1.03] brightness-100"
                 />

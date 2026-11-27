@@ -118,7 +118,7 @@ export default function VisitorRegistry() {
           Accept: 'application/json',
         },
         body: JSON.stringify({
-          _subject: `✍️ New SajDex Dossier Signature from ${newEntry.name}`,
+          _subject: `New SajDex Dossier Signature from ${newEntry.name}`,
           'Visitor Name': newEntry.name,
           'Role / Affiliation': newEntry.role,
           'Personal Note': newEntry.note || 'None',
@@ -159,47 +159,45 @@ export default function VisitorRegistry() {
   };
 
   return (
-    <section id="guestbook" className="w-full max-w-[1020px] mx-auto py-8 text-left select-none space-y-6">
+    <section id="guestbook" className="w-full max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
       
       {/* ── SECTION HEADER ── */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E2E4E8] dark:border-[#22242A] pb-3 gap-3">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E4E4E7] dark:border-[#27272A] pb-4 gap-4">
         <div className="space-y-1">
-          <div className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest font-semibold flex items-center gap-1.5">
-            <span>04 // VISITOR REGISTRY &amp; GUESTBOOK</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+          <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
+            <span>04 // Visitor Guestbook</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#09090B] dark:text-white tracking-tight">
-            Leave your mark on the dossier.
+          <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            Leave your signature.
           </h2>
         </div>
 
-        <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] self-start sm:self-auto flex items-center gap-1">
-          <Sparkles size={11} className="text-amber-500" />
-          <span>Kokonut UI Vector Pen</span>
+        <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] self-start sm:self-auto">
+          Vector Signature Log
         </span>
       </div>
 
-      <p className="text-xs sm:text-[13px] text-[#52525B] dark:text-[#A1A1AA] font-sans leading-relaxed max-w-2xl">
-        Every engineer, recruiter, peer, or visitor who stops by is invited to sign the live dossier log.
-        Drawn with spring-damped canvas physics, persisted in the registry, and relayed directly to my inbox.
+      <p className="text-sm text-[#52525B] dark:text-[#A1A1AA] font-sans leading-relaxed max-w-2xl">
+        Sign the visitor dossier with your cursor or trackpad. Entries save locally and send directly to my inbox.
       </p>
 
       {/* ── TWO-COLUMN INTERACTIVE REGISTRY SPREAD ── */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-start">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
         
-        {/* Left Column: Signature Form / Verified Signed Card (md:col-span-6) */}
+        {/* Left Column: Signature Form / Verified Signed Card */}
         <div className="md:col-span-6 space-y-4">
           {!hasSigned ? (
-            <SpotlightCard className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] space-y-4 shadow-2xs">
-              <div className="flex items-center justify-between pb-2 border-b border-[#ECEEF2] dark:border-[#22242B]">
+            <SpotlightCard className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
                 <div className="flex items-center gap-2">
-                  <PenTool size={13} className="text-[#09090B] dark:text-white" />
-                  <span className="text-xs font-bold font-sans text-[#09090B] dark:text-white">
-                    Digital Sign-In Pad
+                  <PenTool size={14} className="text-[#09090B] dark:text-white" />
+                  <span className="text-sm font-semibold font-sans text-[#09090B] dark:text-white">
+                    Signature Pad
                   </span>
                 </div>
-                <span className="text-[9.5px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold uppercase tracking-wider">
-                  Live Capture
+                <span className="text-[11px] font-mono text-amber-600 dark:text-amber-500 font-medium uppercase tracking-wider">
+                  Live Input
                 </span>
               </div>
 
@@ -277,15 +275,15 @@ export default function VisitorRegistry() {
             </SpotlightCard>
           ) : (
             /* Verified Signed Confirmation Card */
-            <SpotlightCard className="p-5 rounded-xl bg-white dark:bg-[#111216] border border-emerald-500/30 dark:border-emerald-500/30 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between pb-2 border-b border-[#ECEEF2] dark:border-[#22242B]">
-                <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400">
+            <SpotlightCard className="p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111114] border border-amber-500/40 space-y-4">
+              <div className="flex items-center justify-between pb-3 border-b border-[#E4E4E7] dark:border-[#27272A]">
+                <div className="flex items-center gap-2 text-amber-600 dark:text-amber-500">
                   <CheckCircle2 size={16} />
-                  <span className="text-xs font-bold font-sans">
+                  <span className="text-sm font-semibold font-sans">
                     Dossier Entry Verified
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
+                <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
                   {mySignature?.id}
                 </span>
               </div>
@@ -340,30 +338,30 @@ export default function VisitorRegistry() {
           )}
         </div>
 
-        {/* Right Column: Recent Visitors Log Wall (md:col-span-6) */}
+        {/* Right Column: Recent Visitors Log Wall */}
         <div className="md:col-span-6 space-y-3">
           <div className="flex items-center justify-between px-1">
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#09090B] dark:text-white">
-              <ShieldCheck size={13} className="text-emerald-500" />
-              <span>RECENT GUESTBOOK LOG</span>
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-[#09090B] dark:text-white">
+              <ShieldCheck size={14} className="text-amber-600 dark:text-amber-500" />
+              <span>RECENT SIGNATURES</span>
             </div>
-            <span className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
-              {entries.length} VERIFIED ENTRIES
+            <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+              {entries.length} entries
             </span>
           </div>
 
-          <div className="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+          <div className="space-y-3 max-h-[460px] overflow-y-auto pr-1">
             {entries.length === 0 ? (
-              <div className="p-8 rounded-xl border border-dashed border-[#E2E4E8] dark:border-[#27272A] bg-white/40 dark:bg-[#111216]/40 flex flex-col items-center justify-center text-center space-y-2.5 text-[#71717A] dark:text-[#A1A1AA] min-h-[220px]">
-                <div className="w-9 h-9 rounded-full bg-black/5 dark:bg-white/5 flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA]">
+              <div className="p-8 rounded-2xl border border-dashed border-[#E4E4E7] dark:border-[#27272A] bg-white dark:bg-[#111114] flex flex-col items-center justify-center text-center space-y-3 text-[#71717A] dark:text-[#A1A1AA] min-h-[220px]">
+                <div className="w-10 h-10 rounded-full bg-[#F4F4F5] dark:bg-[#18181B] flex items-center justify-center text-[#71717A] dark:text-[#A1A1AA]">
                   <PenTool size={16} />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-mono font-bold text-[#09090B] dark:text-white">
-                    No signatures logged yet
+                  <p className="text-xs font-mono font-semibold text-[#09090B] dark:text-white">
+                    No signatures yet
                   </p>
-                  <p className="text-[11.5px] font-sans text-[#71717A] dark:text-[#A1A1AA] max-w-[240px]">
-                    Draw your signature on the pad to add the first verified entry to the dossier.
+                  <p className="text-xs font-sans text-[#71717A] dark:text-[#A1A1AA] max-w-[240px]">
+                    Draw your signature on the pad to leave an entry.
                   </p>
                 </div>
               </div>
@@ -371,17 +369,17 @@ export default function VisitorRegistry() {
               entries.map((entry) => (
                 <SpotlightCard
                   key={entry.id}
-                  className="p-3.5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] shadow-2xs space-y-2 hover:border-black/30 dark:hover:border-white/30 transition-colors"
+                  className="p-4 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-2 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors"
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
-                    <span className="font-semibold text-[#09090B] dark:text-white font-sans text-xs">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+                    <span className="font-semibold text-[#09090B] dark:text-white font-sans text-sm">
                       {entry.name}
                     </span>
                     <span>{entry.timestamp}</span>
                   </div>
 
                   {entry.role && (
-                    <div className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400">
+                    <div className="text-xs font-mono text-amber-600 dark:text-amber-500">
                       {entry.role}
                     </div>
                   )}

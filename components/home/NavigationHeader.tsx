@@ -17,7 +17,7 @@ export default function NavigationHeader({ onOpenTerminal, onOpenCommandPalette 
   const [activeSection, setActiveSection] = useState('intro');
 
   useEffect(() => {
-    const sectionIds = ['intro', 'projects', 'design-map', 'skills', 'guestbook', 'contact'];
+    const sectionIds = ['intro', 'projects', 'skills', 'guestbook', 'contact'];
 
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       return;

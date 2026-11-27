@@ -43,7 +43,7 @@ export default function BadgeFront({ onFlip, onBadgeIn }: BadgeFrontProps) {
 
             {/* Stylized Illustrated Avatar */}
             <img
-              src={getAssetPath('/avatar.png')}
+              src={getAssetPath('/avatar.jpg')}
               alt={profile.name}
               className="w-full h-full object-cover object-center filter grayscale contrast-125 brightness-95"
               onError={(e) => {

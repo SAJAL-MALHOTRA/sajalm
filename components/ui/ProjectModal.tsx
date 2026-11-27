@@ -62,7 +62,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <span className="font-bold text-[#71717A] dark:text-[#A1A1AA]">
                   #{project.id}
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#22242B] text-emerald-600 dark:text-emerald-400 font-semibold text-[10px]">
+                <span className="px-2 py-0.5 rounded-full bg-black/5 dark:bg-white/5 border border-[#E4E4E7] dark:border-[#27272A] text-amber-600 dark:text-amber-500 font-semibold text-[11px]">
                   ● {project.status}
                 </span>
                 <span className="text-[#A1A1AA] hidden sm:inline">·</span>
@@ -201,23 +201,23 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {project.architectureDiagram ? (
-                <div className="p-4 rounded-xl bg-[#0C0E14] border border-[#222734] text-emerald-400 font-mono text-[11px] sm:text-xs overflow-x-auto whitespace-pre leading-relaxed shadow-inner">
+                <div className="p-4 rounded-xl bg-[#111114] border border-[#27272A] text-amber-400 font-mono text-xs overflow-x-auto whitespace-pre leading-relaxed">
                   {project.architectureDiagram}
                 </div>
               ) : null}
 
               {project.abilities && (
-                <div className="space-y-2 pt-2 border-t border-[#ECEEF2] dark:border-white/5 font-mono text-xs">
-                  <span className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
+                <div className="space-y-2 pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] font-mono text-xs">
+                  <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
                     ARCHITECTURAL CAPABILITIES:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {project.abilities.map((a) => (
                       <div
                         key={a}
-                        className="p-2.5 rounded-lg bg-[#F4F4F6] dark:bg-[#14151B] border border-[#E2E4E8] dark:border-[#22242B] flex items-center gap-2 text-xs"
+                        className="p-3 rounded-lg bg-[#F4F4F5] dark:bg-[#141417] border border-[#E4E4E7] dark:border-[#27272A] flex items-center gap-2 text-xs"
                       >
-                        <ShieldCheck size={13} className="text-emerald-500 shrink-0" />
+                        <ShieldCheck size={14} className="text-amber-600 dark:text-amber-500 shrink-0" />
                         <span className="text-[#09090B] dark:text-white font-medium">{a}</span>
                       </div>
                     ))}
@@ -254,19 +254,19 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               {project.measuredOutcomes && project.measuredOutcomes.length > 0 ? (
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 font-mono">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-mono">
                   {project.measuredOutcomes.map((m) => (
                     <div
                       key={m.metric}
-                      className="p-3.5 rounded-xl bg-white dark:bg-[#121318] border border-[#E2E4E8] dark:border-[#22242B] space-y-1 shadow-2xs"
+                      className="p-4 rounded-xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-1.5"
                     >
-                      <div className="text-[9px] uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] font-bold">
+                      <div className="text-[11px] uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA] font-semibold">
                         {m.metric}
                       </div>
-                      <div className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
+                      <div className="text-sm font-bold text-amber-600 dark:text-amber-500">
                         {m.value}
                       </div>
-                      <div className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] font-sans pt-1 border-t border-[#ECEEF2] dark:border-white/5">
+                      <div className="text-xs text-[#71717A] dark:text-[#A1A1AA] font-sans pt-1.5 border-t border-[#E4E4E7] dark:border-[#27272A]">
                         {m.condition}
                       </div>
                     </div>
@@ -275,14 +275,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               ) : null}
 
               {project.bullets && (
-                <div className="space-y-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5 font-sans text-xs">
-                  <span className="font-mono text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
+                <div className="space-y-2 pt-3 border-t border-[#E4E4E7] dark:border-[#27272A] font-sans text-xs">
+                  <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
                     KEY MILESTONES &amp; DELIVERABLES:
                   </span>
-                  <ul className="space-y-1.5 list-none pl-0 text-[#52525B] dark:text-[#A1A1AA]">
+                  <ul className="space-y-2 list-none pl-0 text-[#52525B] dark:text-[#A1A1AA]">
                     {project.bullets.map((b, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <CheckCircle2 size={12} className="text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 size={13} className="text-amber-600 dark:text-amber-500 shrink-0 mt-0.5" />
                         <span>{b}</span>
                       </li>
                     ))}

@@ -31,50 +31,42 @@ export default function PhotoLightboxModal({ isOpen, onClose }: PhotoLightboxMod
         >
           <motion.div
             onClick={(e) => e.stopPropagation()}
-            initial={{ opacity: 0, scale: 0.88, y: 14 }}
+            initial={{ opacity: 0, scale: 0.94, y: 12 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.88, y: 14 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 320 }}
+            exit={{ opacity: 0, scale: 0.94, y: 12 }}
+            transition={{ type: 'spring', damping: 28, stiffness: 340 }}
             className="relative flex flex-col items-center cursor-default max-w-sm sm:max-w-md w-full"
           >
-            {/* Image Frame with Distinct White Border & Viewfinder Reticles */}
-            <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border-2 border-white shadow-[0_0_50px_rgba(255,255,255,0.25)] bg-[#0A0B0E]">
-              {/* Precision Tactical Viewfinder Corner Reticles */}
-              <span className="absolute top-2.5 left-2.5 w-4 h-4 border-t-2 border-l-2 border-white z-20 pointer-events-none" />
-              <span className="absolute top-2.5 right-2.5 w-4 h-4 border-t-2 border-r-2 border-white z-20 pointer-events-none" />
-              <span className="absolute bottom-2.5 left-2.5 w-4 h-4 border-b-2 border-l-2 border-white z-20 pointer-events-none" />
-              <span className="absolute bottom-2.5 right-2.5 w-4 h-4 border-b-2 border-r-2 border-white z-20 pointer-events-none" />
-
-              {/* Close Button */}
+            {/* Clean Portrait Frame without Glow Halo or Corner Brackets */}
+            <div className="relative w-full aspect-[4/5] rounded-2xl overflow-hidden border border-[#27272A] shadow-2xl bg-[#09090B]">
               <button
                 onClick={onClose}
-                className="absolute top-3 right-3 z-30 p-1.5 rounded-full bg-black/75 hover:bg-white hover:text-black text-white border border-white/40 transition-colors cursor-pointer"
+                className="absolute top-3 right-3 z-30 p-2 rounded-full bg-black/75 hover:bg-white hover:text-black text-white border border-white/25 transition-colors cursor-pointer"
                 title="Close (Esc)"
               >
-                <X size={15} />
+                <X size={16} />
               </button>
 
-              {/* Natural Full Color Portrait */}
               <img
-                src={getAssetPath('/avatar.png')}
+                src={getAssetPath('/avatar.jpg')}
                 alt={profile.name}
-                className="w-full h-full object-cover object-[center_25%] contrast-[1.03] brightness-100"
+                className="w-full h-full object-cover object-center"
               />
 
-              {/* Bottom Spec Bar */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/55 to-transparent p-3.5 pt-8 flex items-center justify-between text-white font-mono text-[11px] z-10">
+              {/* Bottom Caption */}
+              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-8 flex items-center justify-between text-white font-mono text-xs z-10">
                 <div>
-                  <div className="font-bold text-white text-xs tracking-wide">{profile.name}</div>
-                  <div className="text-[9.5px] text-[#A1A1AA]">NIT JALANDHAR // IT · 2025–2029</div>
+                  <div className="font-sans font-semibold text-white text-sm">{profile.name}</div>
+                  <div className="text-[11px] text-[#A1A1AA]">NIT Jalandhar · IT &apos;29</div>
                 </div>
-                <span className="text-[9px] px-2 py-0.5 rounded bg-white text-black font-bold uppercase tracking-wider">
-                  VERIFIED
+                <span className="text-[11px] text-amber-400 font-medium">
+                  Jalandhar, IN
                 </span>
               </div>
             </div>
 
-            <div className="mt-2.5 text-center font-mono text-[10px] text-white/80 tracking-widest uppercase">
-              ESC TO CLOSE // VERIFIED OPERATOR PORTRAIT
+            <div className="mt-3 text-center font-mono text-[11px] text-white/70 tracking-wider uppercase">
+              Press Esc to close
             </div>
           </motion.div>
         </div>

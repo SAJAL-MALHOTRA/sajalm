@@ -55,17 +55,14 @@ export default function VisitorSignaturePill() {
     >
       {signedName ? (
         <>
-          <CheckCircle2 size={13} className="text-emerald-500 shrink-0" />
+          <CheckCircle2 size={13} className="text-amber-600 dark:text-amber-500 shrink-0" />
           <span className="text-[#09090B] dark:text-white font-medium max-w-[130px] truncate">
             Signed · {signedName}
           </span>
         </>
       ) : (
         <>
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
-          </span>
+          <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
           <PenTool size={12} className="text-[#71717A] dark:text-[#A1A1AA] group-hover:text-black dark:group-hover:text-white transition-colors shrink-0" />
           <span className="text-[#52525B] dark:text-[#D4D4D8] group-hover:text-black dark:group-hover:text-white transition-colors font-medium">
             Sign Dossier

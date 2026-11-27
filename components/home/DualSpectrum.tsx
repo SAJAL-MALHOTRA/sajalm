@@ -97,24 +97,24 @@ export default function DualSpectrum() {
   ];
 
   return (
-    <section id="skills" className="w-full max-w-[1020px] mx-auto py-8 text-left select-none space-y-6">
+    <section id="skills" className="w-full max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
       
-      {/* ── SECTION HEADER & TWO-STATE INTERACTIVE MATRIX SWITCHER ── */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E2E4E8] dark:border-[#22242A] pb-3 gap-3">
+      {/* ── SECTION HEADER & TWO-STATE MATRIX SWITCHER ── */}
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E4E4E7] dark:border-[#27272A] pb-4 gap-4">
         <div className="space-y-1">
-          <div className="text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-widest font-semibold">
-            03 // PERSPECTIVE &amp; DISCIPLINE
+          <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+            <span>03 // Stack &amp; Disciplines</span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black font-sans text-[#09090B] dark:text-white tracking-tight">
-            Dual Competence. Engineering &amp; Visual Systems.
+          <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
+            Engineering &amp; Creative Work.
           </h2>
         </div>
 
-        {/* Interactive Matrix Tab Switcher with Kokonut Fluid Spring */}
-        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1 p-1 rounded-xl bg-[#ECEEF2] dark:bg-[#16171B] border border-[#D1D5DB] dark:border-[#27272A] text-xs font-mono relative">
+        <div className="w-full sm:w-auto grid grid-cols-2 sm:flex items-center gap-1 p-1 rounded-lg bg-[#F4F4F5] dark:bg-[#141417] border border-[#E4E4E7] dark:border-[#27272A] text-xs font-mono relative">
           {[
-            { id: 'tech', label: '01 Engineering', icon: <Cpu size={12} className="shrink-0" /> },
-            { id: 'passions', label: '02 Applied Disciplines', icon: <Palette size={12} className="shrink-0" /> },
+            { id: 'tech', label: 'Engineering', icon: <Cpu size={13} className="shrink-0" /> },
+            { id: 'passions', label: 'Visual & Stage', icon: <Palette size={13} className="shrink-0" /> },
           ].map((tab) => {
             const isActive = activeTab === tab.id;
             return (
@@ -125,16 +125,16 @@ export default function DualSpectrum() {
                   setActiveTab(tab.id as 'tech' | 'passions');
                 }}
                 onMouseEnter={playHover}
-                className={`relative flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg cursor-pointer text-center text-[11px] sm:text-xs transition-colors duration-150 ${
+                className={`relative flex items-center justify-center gap-2 px-3 py-1.5 rounded-md cursor-pointer text-center text-xs transition-colors duration-150 ${
                   isActive
-                    ? 'text-white dark:text-black font-bold'
-                    : 'text-[#52525B] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white'
+                    ? 'text-white dark:text-[#09090B] font-semibold'
+                    : 'text-[#71717A] dark:text-[#A1A1AA] hover:text-[#09090B] dark:hover:text-white'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="spectrumTabPill"
-                    className="absolute inset-0 rounded-lg bg-black dark:bg-white shadow-xs"
+                    className="absolute inset-0 rounded-md bg-[#09090B] dark:bg-[#FAFAFA] shadow-2xs"
                     transition={{ type: 'spring', stiffness: 450, damping: 32 }}
                   />
                 )}
@@ -148,36 +148,36 @@ export default function DualSpectrum() {
         </div>
       </div>
 
-      {/* ── 01 ENGINEERING MATRIX (TECHNICAL INDEX) ── */}
+      {/* ── ENGINEERING STACK GRID ── */}
       {activeTab === 'tech' && (
-        <div className="space-y-3.5 transition-opacity duration-300">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {technicalCategories.map((cat, idx) => {
               const isFullWidth = idx === 4;
 
               return (
                 <SpotlightCard
                   key={cat.title}
-                  className={`${isFullWidth ? 'sm:col-span-2' : ''} p-4 sm:p-4.5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] space-y-3 shadow-2xs hover:border-black/30 dark:hover:border-white/30 transition-colors duration-200 flex flex-col justify-between`}
+                  className={`${isFullWidth ? 'sm:col-span-2' : ''} p-5 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-3 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors flex flex-col justify-between`}
                 >
-                  <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[9px] font-mono text-[#71717A] uppercase font-bold">
-                      <div className="flex items-center gap-1.5">
+                  <div className="space-y-2">
+                    <div className="flex items-center justify-between text-xs font-mono text-[#71717A] uppercase font-medium">
+                      <div className="flex items-center gap-2 text-[#09090B] dark:text-[#FAFAFA]">
                         {cat.icon}
                         <span>{cat.title}</span>
                       </div>
-                      <span className="font-mono text-[#A1A1AA]">[{cat.index}]</span>
+                      <span className="font-mono text-[#A1A1AA]">{cat.index}</span>
                     </div>
-                    <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-sans leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] font-sans leading-relaxed">
                       {cat.detail}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E4E4E7] dark:border-[#27272A]">
                     {cat.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="px-2 py-0.5 rounded-md bg-[#F4F4F6] dark:bg-[#18191E] border border-[#E2E4E8] dark:border-[#27272A] text-[#09090B] dark:text-[#EDEDED] font-mono text-[10.5px] font-medium"
+                        className="px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] text-[#09090B] dark:text-[#EDEDED] font-mono text-[11px] font-medium"
                       >
                         {skill}
                       </span>
@@ -188,7 +188,6 @@ export default function DualSpectrum() {
             })}
           </div>
 
-          {/* ── LIVE INTERACTIVE APPLIED ML LAB (DECISION BOUNDARY PERCEPTRON) ── */}
           <div id="ml-lab" className="pt-2">
             <NeuralPlayground />
           </div>
@@ -196,52 +195,49 @@ export default function DualSpectrum() {
         </div>
       )}
 
-      {/* ── 02 CREATIVE MATRIX (NATURAL & UNPRETENTIOUS) ── */}
+      {/* ── VISUAL & STAGE DISCIPLINES ── */}
       {activeTab === 'passions' && (
-        <div className="space-y-4 transition-opacity duration-300">
-          
-          {/* Grounded Editorial Header */}
-          <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] space-y-2 select-none shadow-2xs">
-            <div className="flex items-center justify-between font-mono text-[9.5px] tracking-widest uppercase text-[#71717A] dark:text-[#A1A1AA]">
-              <span>VISUAL DISCIPLINE &amp; CREATIVE ORBIT</span>
-              <span>NIT JALANDHAR FMC</span>
+        <div className="space-y-4">
+          <div className="p-5 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-2 select-none">
+            <div className="flex items-center justify-between font-mono text-xs tracking-wider uppercase text-[#71717A] dark:text-[#A1A1AA]">
+              <span>NIT Jalandhar Fashion &amp; Modelling Club</span>
+              <span className="text-amber-600 dark:text-amber-500">FMC</span>
             </div>
-            <h3 className="text-base sm:text-lg font-bold font-sans tracking-tight text-[#09090B] dark:text-white">
-              Visual rigor and proportion, executed with engineering discipline.
+            <h3 className="text-base sm:text-lg font-semibold font-sans tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
+              Runway, silhouette styling, and disciplined daily craft.
             </h3>
-            <p className="text-xs sm:text-[13px] text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans max-w-2xl">
-              Stage movement and runway modeling with NIT Jalandhar FMC, structured garment architecture, and disciplined mindfulness routines that keep technical execution grounded.
+            <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans max-w-2xl">
+              Active runway model for the NIT Jalandhar Fashion &amp; Modelling Club alongside structured styling, daily meditation, and minimalist visual work.
             </p>
           </div>
 
-          {/* 4 Creative Dimensions (2x2 Grid) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {creativeDimensions.map((p) => (
               <SpotlightCard
                 key={p.title}
-                className="p-4 sm:p-4.5 rounded-xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] space-y-3 shadow-2xs hover:border-black/30 dark:hover:border-white/30 transition-colors duration-200 flex flex-col justify-between"
+                className="p-5 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-3 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors flex flex-col justify-between"
               >
                 <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[9px] font-mono text-[#71717A] uppercase font-bold">
-                    <div className="flex items-center gap-1.5">
+                  <div className="flex items-center justify-between text-xs font-mono text-[#71717A] uppercase font-medium">
+                    <div className="flex items-center gap-2 text-[#09090B] dark:text-[#FAFAFA]">
                       {p.icon}
                       <span>{p.title}</span>
                     </div>
-                    <span className="font-mono text-[#A1A1AA]">[{p.index}]</span>
+                    <span className="font-mono text-[#A1A1AA]">{p.index}</span>
                   </div>
-                  <h4 className="text-sm font-bold text-[#09090B] dark:text-white font-sans">
+                  <h4 className="text-sm font-semibold text-[#09090B] dark:text-white font-sans">
                     {p.subtitle}
                   </h4>
-                  <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
+                  <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
                     {p.detail}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5">
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#E4E4E7] dark:border-[#27272A]">
                   {p.tags.map((t) => (
                     <span
                       key={t}
-                      className="px-2 py-0.5 rounded-md bg-[#F4F4F6] dark:bg-[#18191E] border border-[#E2E4E8] dark:border-[#27272A] text-[#09090B] dark:text-[#EDEDED] font-mono text-[10px] font-medium"
+                      className="px-2.5 py-1 rounded-md bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] text-[#09090B] dark:text-[#EDEDED] font-mono text-[11px] font-medium"
                     >
                       {t}
                     </span>
@@ -251,7 +247,6 @@ export default function DualSpectrum() {
             ))}
           </div>
 
-          {/* FMC Runway & Architectural Lookbook Visual Strip */}
           <EditorialLookbookStrip />
 
         </div>
