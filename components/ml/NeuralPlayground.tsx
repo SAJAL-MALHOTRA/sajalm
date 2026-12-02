@@ -21,7 +21,7 @@ import KeycapBadge from '@/components/ui/KeycapBadge';
 interface Point {
   x: number; // in [-1, 1]
   y: number; // in [-1, 1]
-  label: 0 | 1; // 0 = Cyan, 1 = Emerald
+  label: 0 | 1; // 0 = Slate/White, 1 = Amber
 }
 
 // Preset datasets demonstrating non-linear classification
@@ -31,13 +31,13 @@ const PRESETS: Record<string, { name: string; desc: string; generate: () => Poin
     desc: 'Non-linear circular topology (MLP hidden layers required)',
     generate: () => {
       const pts: Point[] = [];
-      // Inner cluster (label 1 - Emerald)
+      // Inner cluster (label 1 - Amber)
       for (let i = 0; i < 24; i++) {
         const r = 0.15 + Math.random() * 0.25;
         const theta = Math.random() * 2 * Math.PI;
         pts.push({ x: r * Math.cos(theta), y: r * Math.sin(theta), label: 1 });
       }
-      // Outer ring (label 0 - Cyan)
+      // Outer ring (label 0 - Neutral)
       for (let i = 0; i < 36; i++) {
         const r = 0.65 + Math.random() * 0.25;
         const theta = Math.random() * 2 * Math.PI;
@@ -60,10 +60,10 @@ const PRESETS: Record<string, { name: string; desc: string; generate: () => Poin
           });
         }
       };
-      createCluster(-0.5, 0.5, 1);  // Q2: Emerald
-      createCluster(0.5, -0.5, 1);  // Q4: Emerald
-      createCluster(-0.5, -0.5, 0); // Q3: Cyan
-      createCluster(0.5, 0.5, 0);   // Q1: Cyan
+      createCluster(-0.5, 0.5, 1);  // Q2: Amber
+      createCluster(0.5, -0.5, 1);  // Q4: Amber
+      createCluster(-0.5, -0.5, 0); // Q3: Neutral
+      createCluster(0.5, 0.5, 0);   // Q1: Neutral
       return pts;
     },
   },
@@ -259,13 +259,13 @@ export default function NeuralPlayground() {
         const y = -((gy / (gridSize - 1)) * 2 - 1); // invert canvas Y axis
         const prob = forward(x, y);
 
-        // Interpolate colors: Class 0 (Cyan #3B82F6) -> Class 1 (Emerald #10B981)
+        // Interpolate colors: Class 0 (Neutral #71717A) -> Class 1 (Amber #F59E0B)
         if (prob > 0.5) {
-          const alpha = Math.min(0.42, (prob - 0.5) * 0.85);
-          ctx.fillStyle = `rgba(16, 185, 129, ${alpha})`;
+          const alpha = Math.min(0.45, (prob - 0.5) * 0.9);
+          ctx.fillStyle = `rgba(245, 158, 11, ${alpha})`;
         } else {
-          const alpha = Math.min(0.42, (0.5 - prob) * 0.85);
-          ctx.fillStyle = `rgba(59, 130, 246, ${alpha})`;
+          const alpha = Math.min(0.35, (0.5 - prob) * 0.7);
+          ctx.fillStyle = `rgba(161, 161, 170, ${alpha})`;
         }
         ctx.fillRect(gx * cellW, gy * cellH, cellW + 1, cellH + 1);
       }
@@ -281,37 +281,33 @@ export default function NeuralPlayground() {
     ctx.lineTo(width / 2, height);
     ctx.stroke();
 
-    // 3. Render Data Points
+    // 3. Render Data Points (Crisp Solid Markers, Zero Neon Glow Halo)
     points.forEach((pt) => {
       const cx = ((pt.x + 1) / 2) * width;
       const cy = ((-pt.y + 1) / 2) * height; // invert Y
 
       ctx.save();
       if (pt.label === 1) {
-        // Emerald Class (Circle)
-        ctx.fillStyle = '#10B981';
-        ctx.shadowColor = 'rgba(16, 185, 129, 0.6)';
-        ctx.shadowBlur = 8;
+        // Amber Class (Circle)
+        ctx.fillStyle = '#F59E0B';
         ctx.beginPath();
-        ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#09090B';
         ctx.beginPath();
-        ctx.arc(cx, cy, 2, 0, Math.PI * 2);
+        ctx.arc(cx, cy, 1.8, 0, Math.PI * 2);
         ctx.fill();
       } else {
-        // Cyan Class (Square)
-        ctx.fillStyle = '#3B82F6';
-        ctx.shadowColor = 'rgba(59, 130, 246, 0.6)';
-        ctx.shadowBlur = 8;
+        // Neutral Class (Square)
+        ctx.fillStyle = '#E4E4E7';
         ctx.beginPath();
-        ctx.rect(cx - 5.5, cy - 5.5, 11, 11);
+        ctx.rect(cx - 5, cy - 5, 10, 10);
         ctx.fill();
 
-        ctx.fillStyle = '#FFFFFF';
+        ctx.fillStyle = '#09090B';
         ctx.beginPath();
-        ctx.rect(cx - 2, cy - 2, 4, 4);
+        ctx.rect(cx - 1.8, cy - 1.8, 3.6, 3.6);
         ctx.fill();
       }
       ctx.restore();
@@ -363,16 +359,16 @@ export default function NeuralPlayground() {
   };
 
   return (
-    <div className="w-full rounded-2xl bg-white dark:bg-[#111216] border border-[#E2E4E8] dark:border-[#22242B] p-4 sm:p-6 space-y-5 shadow-2xs select-none font-sans">
+    <div className="w-full rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] p-4 sm:p-6 space-y-5 shadow-2xs select-none font-sans">
       
       {/* ── HEADER STRIP & REAL-TIME ML TELEMETRY ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E4E8] dark:border-[#22242B] pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E4E4E7] dark:border-[#27272A] pb-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-1 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+            <span className="p-1 rounded bg-amber-500/10 text-amber-600 dark:text-amber-500">
               <Cpu size={14} />
             </span>
-            <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#71717A] dark:text-[#A1A1AA]">
               APPLIED MACHINE LEARNING LAB // MULTI-LAYER PERCEPTRON
             </span>
           </div>
@@ -383,15 +379,15 @@ export default function NeuralPlayground() {
 
         {/* Live Loss & Epoch Telemetry Badge */}
         <div className="flex items-center gap-2 font-mono text-xs self-start sm:self-auto">
-          <div className="px-3 py-1.5 rounded-lg bg-[#F4F4F6] dark:bg-[#18191E] border border-[#E2E4E8] dark:border-[#27272A] flex items-center gap-3">
+          <div className="px-3 py-1.5 rounded-lg bg-[#F4F4F5] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] flex items-center gap-3">
             <div>
-              <span className="text-[9.5px] text-[#71717A] dark:text-[#A1A1AA] uppercase">EPOCH: </span>
+              <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase">EPOCH: </span>
               <span className="font-bold text-[#09090B] dark:text-white">{epoch}</span>
             </div>
-            <div className="w-px h-3 bg-[#E2E4E8] dark:bg-[#27272A]" />
+            <div className="w-px h-3 bg-[#E4E4E7] dark:bg-[#27272A]" />
             <div>
-              <span className="text-[9.5px] text-[#71717A] dark:text-[#A1A1AA] uppercase">LOSS: </span>
-              <span className={`font-bold ${loss < 0.08 ? 'text-emerald-500' : 'text-amber-500'}`}>
+              <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase">LOSS: </span>
+              <span className={`font-bold ${loss < 0.08 ? 'text-amber-600 dark:text-amber-500' : 'text-[#09090B] dark:text-white'}`}>
                 {loss.toFixed(3)}
               </span>
             </div>
@@ -404,7 +400,7 @@ export default function NeuralPlayground() {
         
         {/* Left: 2D Interactive Decision Canvas (lg:col-span-7) */}
         <div className="lg:col-span-7 space-y-3">
-          <div className="relative w-full aspect-square max-w-[440px] mx-auto rounded-xl overflow-hidden border border-[#D1D5DB] dark:border-[#27272A] bg-[#0A0B0E] shadow-inner cursor-crosshair group">
+          <div className="relative w-full aspect-square max-w-[440px] mx-auto rounded-xl overflow-hidden border border-[#E4E4E7] dark:border-[#27272A] bg-[#0A0B0E] cursor-crosshair group">
             <canvas
               ref={canvasRef}
               width={420}
@@ -413,14 +409,8 @@ export default function NeuralPlayground() {
               className="w-full h-full block"
             />
 
-            {/* Corner Viewfinder Marks */}
-            <div className="absolute top-2 left-2 w-2 h-2 border-t border-l border-white/40 pointer-events-none" />
-            <div className="absolute top-2 right-2 w-2 h-2 border-t border-r border-white/40 pointer-events-none" />
-            <div className="absolute bottom-2 left-2 w-2 h-2 border-b border-l border-white/40 pointer-events-none" />
-            <div className="absolute bottom-2 right-2 w-2 h-2 border-b border-r border-white/40 pointer-events-none" />
-
             {/* In-Canvas Status Overlay */}
-            <div className="absolute bottom-2 left-2.5 px-2 py-0.5 rounded bg-black/60 backdrop-blur-xs text-[9px] font-mono text-[#A1A1AA] pointer-events-none">
+            <div className="absolute bottom-2 left-2.5 px-2.5 py-1 rounded bg-[#111114] border border-white/10 text-[11px] font-mono text-[#A1A1AA] pointer-events-none">
               Click canvas to add points ({points.length} samples)
             </div>
           </div>
@@ -436,12 +426,12 @@ export default function NeuralPlayground() {
                 }}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   selectedLabel === 1
-                    ? 'bg-emerald-500/20 border border-emerald-500 text-emerald-600 dark:text-emerald-400 shadow-xs'
-                    : 'bg-[#F4F4F6] dark:bg-[#18191E] border border-transparent text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
+                    ? 'bg-amber-500/15 border border-amber-500 text-amber-700 dark:text-amber-400'
+                    : 'bg-[#F4F4F5] dark:bg-[#18181B] border border-transparent text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block" />
-                <span>Class 1 (●)</span>
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block" />
+                <span>Class 1</span>
               </button>
 
               <button
@@ -451,12 +441,12 @@ export default function NeuralPlayground() {
                 }}
                 className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold transition-all cursor-pointer ${
                   selectedLabel === 0
-                    ? 'bg-blue-500/20 border border-blue-500 text-blue-600 dark:text-blue-400 shadow-xs'
-                    : 'bg-[#F4F4F6] dark:bg-[#18191E] border border-transparent text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
+                    ? 'bg-[#09090B]/10 dark:bg-white/15 border border-[#09090B] dark:border-white text-[#09090B] dark:text-white'
+                    : 'bg-[#F4F4F5] dark:bg-[#18181B] border border-transparent text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
                 }`}
               >
-                <span className="w-2.5 h-2.5 rounded-xs bg-blue-500 inline-block" />
-                <span>Class 0 (■)</span>
+                <span className="w-2.5 h-2.5 rounded-xs bg-[#09090B] dark:bg-[#E4E4E7] inline-block" />
+                <span>Class 0</span>
               </button>
             </div>
           </div>
@@ -472,10 +462,10 @@ export default function NeuralPlayground() {
                 playClick();
                 setIsTraining((prev) => !prev);
               }}
-              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold transition-all cursor-pointer shadow-xs ${
+              className={`flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-mono font-bold transition-colors cursor-pointer ${
                 isTraining
-                  ? 'bg-amber-500 hover:bg-amber-600 text-black animate-pulse'
-                  : 'bg-black hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-black'
+                  ? 'bg-amber-500 hover:bg-amber-600 text-[#09090B]'
+                  : 'bg-[#09090B] hover:bg-neutral-800 text-white dark:bg-[#FAFAFA] dark:hover:bg-neutral-200 dark:text-[#09090B]'
               }`}
             >
               {isTraining ? <Pause size={14} /> : <Play size={14} />}
@@ -484,7 +474,7 @@ export default function NeuralPlayground() {
 
             <button
               onClick={handleReset}
-              className="p-2.5 rounded-xl bg-[#F4F4F6] hover:bg-[#EAECEF] dark:bg-[#18191E] dark:hover:bg-[#22242B] border border-[#E2E4E8] dark:border-[#27272A] text-[#71717A] hover:text-[#09090B] dark:hover:text-white transition-colors cursor-pointer"
+              className="p-2.5 rounded-xl bg-[#F4F4F5] hover:bg-[#E4E4E7] dark:bg-[#18181B] dark:hover:bg-[#27272A] border border-[#E4E4E7] dark:border-[#27272A] text-[#71717A] hover:text-[#09090B] dark:hover:text-white transition-colors cursor-pointer"
               title="Re-initialize weights"
             >
               <RotateCcw size={14} />
@@ -493,7 +483,7 @@ export default function NeuralPlayground() {
 
           {/* Preset Datasets */}
           <div className="space-y-1.5">
-            <label className="text-[10px] font-mono uppercase text-[#71717A] dark:text-[#A1A1AA] tracking-wider font-bold">
+            <label className="text-[11px] font-mono uppercase text-[#71717A] dark:text-[#A1A1AA] tracking-wider font-bold">
               Benchmark Topology Presets
             </label>
             <div className="grid grid-cols-3 gap-1.5 font-mono text-[11px]">
@@ -501,10 +491,10 @@ export default function NeuralPlayground() {
                 <button
                   key={key}
                   onClick={() => handleSelectPreset(key)}
-                  className={`p-2 rounded-lg text-center transition-all cursor-pointer border ${
+                  className={`p-2 rounded-lg text-center transition-colors cursor-pointer border ${
                     activePreset === key
-                      ? 'bg-black text-white dark:bg-white dark:text-black font-bold border-black dark:border-white'
-                      : 'bg-[#F4F4F6] dark:bg-[#18191E] border-[#E2E4E8] dark:border-[#27272A] text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
+                      ? 'bg-[#09090B] text-white dark:bg-[#FAFAFA] dark:text-[#09090B] font-bold border-[#09090B] dark:border-[#FAFAFA]'
+                      : 'bg-[#F4F4F5] dark:bg-[#18181B] border-[#E4E4E7] dark:border-[#27272A] text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
                   }`}
                 >
                   {p.name.split(' ')[0]}
@@ -514,7 +504,7 @@ export default function NeuralPlayground() {
           </div>
 
           {/* Hyperparameters Configuration */}
-          <div className="p-3.5 rounded-xl bg-[#F9F9FB] dark:bg-[#16171B] border border-[#E2E4E8] dark:border-[#22242B] space-y-3 font-mono text-xs">
+          <div className="p-4 rounded-xl bg-[#FAFAFA] dark:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] space-y-3 font-mono text-xs">
             
             {/* Hidden Neurons (Architecture) */}
             <div className="space-y-1">
@@ -530,10 +520,10 @@ export default function NeuralPlayground() {
                       playClick();
                       setHiddenNeurons(n);
                     }}
-                    className={`flex-1 py-1 rounded text-center text-[10.5px] transition-all cursor-pointer ${
+                    className={`flex-1 py-1 rounded text-center text-[11px] transition-colors cursor-pointer ${
                       hiddenNeurons === n
-                        ? 'bg-emerald-500 text-white font-bold'
-                        : 'bg-white dark:bg-[#202128] border border-[#E2E4E8] dark:border-[#27272A] text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
+                        ? 'bg-amber-600 dark:bg-amber-500 text-white dark:text-[#09090B] font-bold'
+                        : 'bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] text-[#71717A] hover:text-[#09090B] dark:hover:text-white'
                     }`}
                   >
                     {n}
@@ -555,16 +545,16 @@ export default function NeuralPlayground() {
                 step="0.01"
                 value={learningRate}
                 onChange={(e) => setLearningRate(parseFloat(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer h-1.5 rounded-lg bg-black/10 dark:bg-white/10"
+                className="w-full accent-amber-500 cursor-pointer h-1.5 rounded-lg bg-black/10 dark:bg-white/10"
               />
             </div>
 
             {/* Clear Button */}
-            <div className="pt-2 border-t border-[#E2E4E8] dark:border-white/5 flex items-center justify-between">
-              <span className="text-[10px] text-[#71717A] dark:text-[#A1A1AA]">ACTIVATION: TANH + SIGMOID</span>
+            <div className="pt-2 border-t border-[#E4E4E7] dark:border-[#27272A] flex items-center justify-between">
+              <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA]">ACTIVATION: TANH + SIGMOID</span>
               <button
                 onClick={handleClear}
-                className="text-[10px] font-bold text-rose-500 hover:text-rose-600 transition-colors cursor-pointer"
+                className="text-[11px] font-bold text-[#71717A] hover:text-amber-600 dark:hover:text-amber-500 transition-colors cursor-pointer"
               >
                 CLEAR DATA
               </button>

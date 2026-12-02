@@ -48,10 +48,10 @@ export default function MicroCopyButton({
       onClick={handleCopy}
       onMouseEnter={playHover}
       whileTap={{ scale: 0.94 }}
-      className={`relative px-2.5 py-2 rounded-lg font-mono text-[10px] font-bold border transition-colors cursor-pointer shrink-0 select-none ${
+      className={`relative px-2.5 py-2 rounded-lg font-mono text-[11px] font-bold border transition-colors cursor-pointer shrink-0 select-none ${
         copied
-          ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-600 dark:text-emerald-400'
-          : 'bg-white hover:bg-[#F4F4F6] dark:bg-[#16171B] dark:hover:bg-[#1F2127] border-[#E2E4E8] dark:border-[#22242B] text-[#09090B] dark:text-[#EDEDED]'
+          ? 'bg-amber-500/10 border-amber-500/40 text-amber-600 dark:text-amber-500'
+          : 'bg-white hover:bg-[#F4F4F5] dark:bg-[#111114] dark:hover:bg-[#18181B] border-[#E4E4E7] dark:border-[#27272A] text-[#09090B] dark:text-[#EDEDED]'
       } ${className}`}
       title={title}
     >

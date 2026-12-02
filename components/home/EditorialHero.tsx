@@ -4,6 +4,7 @@ import { getAssetPath } from '@/utils/asset';
 import { useSound } from '@/hooks/useSound';
 import MagneticButton from '@/components/ui/MagneticButton';
 import HeroBadgeCard from '@/components/badge/HeroBadgeCard';
+import { TextEffect } from '@/components/motion/TextEffect';
 import { ArrowDown, ArrowUpRight, FileText } from 'lucide-react';
 
 interface EditorialHeroProps {
@@ -17,34 +18,46 @@ export default function EditorialHero({
   const { playClick } = useSound();
 
   return (
-    <section id="intro" className="relative w-full max-w-[1020px] mx-auto pt-10 sm:pt-16 pb-8 select-none">
+    <section id="intro" className="relative w-full min-w-0 max-w-[1020px] mx-auto pt-8 sm:pt-14 pb-8 select-none">
       <div className="flex flex-col-reverse md:flex-row items-center md:items-start justify-between gap-8 md:gap-12">
         
         {/* Left Column: Clear Hierarchy, Specific Copy & Two CTAs Max */}
-        <div className="flex-1 space-y-5 text-left">
+        <div className="flex-1 min-w-0 w-full space-y-5 text-left">
           
           {/* Single Status Indicator */}
           <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-            <span>Open to Winter &apos;26 &amp; Summer &apos;27 internships · NIT Jalandhar</span>
+            <span>NIT Jalandhar IT &apos;29 · Open to Winter &apos;26 &amp; Summer &apos;27 internships</span>
           </div>
 
           {/* Headline & Outcomes-First Subhead */}
-          <div className="space-y-2">
-            <h1 className="text-4xl sm:text-5xl lg:text-[52px] font-sans font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA] leading-[1.08]">
+          <div className="space-y-2.5">
+            <TextEffect
+              as="h1"
+              per="word"
+              stagger={0.05}
+              className="text-4xl sm:text-5xl lg:text-[52px] font-sans font-bold tracking-tight text-[#09090B] dark:text-[#FAFAFA] leading-[1.08]"
+            >
               Hey, I&apos;m Sajal.
-            </h1>
-            <p className="text-lg sm:text-xl font-medium text-[#27272A] dark:text-[#E4E4E7] font-sans leading-snug max-w-xl">
-              I engineer low-latency web systems and evaluated ML pipelines.
-            </p>
+            </TextEffect>
+            <TextEffect
+              as="p"
+              per="word"
+              delay={0.12}
+              stagger={0.025}
+              className="text-lg sm:text-xl font-medium text-[#27272A] dark:text-[#E4E4E7] font-sans leading-snug max-w-xl"
+            >
+              I build real-time full-stack applications and evaluated ML systems.
+            </TextEffect>
           </div>
 
-          {/* Specific, Grounded Bio (Zero Buzzword Soup) */}
+          {/* Specific, Grounded Bio Backed by Shipped GitHub Work */}
           <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans max-w-xl">
-            B.Tech Information Technology at NIT Jalandhar (8.13 CGPA). Built{' '}
-            <span className="font-medium text-[#09090B] dark:text-white">Pairfect</span> (200+ pilot users, 45ms Groq LPU inference),{' '}
-            <span className="font-medium text-[#09090B] dark:text-white">DSA Lecture RAG</span> (104-query retrieval benchmark), and{' '}
-            <span className="font-medium text-[#09090B] dark:text-white">Cybernauts Arena</span> (16-desk synchronized broadcast engine).
+            B.Tech Information Technology at NIT Jalandhar (8.13 CGPA). Engineered{' '}
+            <span className="font-medium text-[#09090B] dark:text-white">Pairfect</span> (real-time WebSocket presence, encrypted transport envelopes, and Groq LPU scoring),{' '}
+            <span className="font-medium text-[#09090B] dark:text-white">JobPilot AI</span> (local-first application workspace),{' '}
+            <span className="font-medium text-[#09090B] dark:text-white">DSA Lecture RAG</span>, and{' '}
+            <span className="font-medium text-[#09090B] dark:text-white">Cybernauts Arena</span>.
           </p>
 
           {/* Strictly Two CTAs */}

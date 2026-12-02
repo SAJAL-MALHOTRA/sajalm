@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback, ReactNode } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { CheckCircle2, Copy, Sparkles, X, Info } from 'lucide-react';
+import { CheckCircle2, Copy, X, Info } from 'lucide-react';
 
 export interface ToastItem {
   id: string;
@@ -43,7 +43,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
 
       {/* Floating Toast Notification Dock */}
-      <div className="fixed bottom-5 right-5 z-[150] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0">
+      <div className="fixed bottom-4 inset-x-4 sm:inset-x-auto sm:bottom-5 sm:right-5 sm:w-full sm:max-w-sm z-[150] flex flex-col gap-2 pointer-events-none">
         <AnimatePresence mode="popLayout">
           {toasts.map((t) => (
             <motion.div
@@ -53,23 +53,23 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.94 }}
               transition={{ type: 'spring', stiffness: 500, damping: 32 }}
-              className="pointer-events-auto w-full p-3.5 rounded-xl bg-white/95 dark:bg-[#121316]/95 border border-[#E2E4E8] dark:border-[#27272A] shadow-[0_12px_36px_rgba(0,0,0,0.18)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.7)] backdrop-blur-md flex items-start gap-3 select-none"
+              className="pointer-events-auto w-full p-3.5 rounded-xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] shadow-[0_12px_36px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.6)] flex items-start gap-3 select-none"
             >
               {/* Icon Indicator */}
               <div className="mt-0.5 shrink-0">
                 {t.type === 'copy' && (
-                  <div className="p-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <div className="p-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-500">
                     <Copy size={13} />
                   </div>
                 )}
                 {t.type === 'success' && (
-                  <div className="p-1 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+                  <div className="p-1 rounded-md bg-amber-500/10 text-amber-600 dark:text-amber-500">
                     <CheckCircle2 size={13} />
                   </div>
                 )}
                 {t.type === 'info' && (
-                  <div className="p-1 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                    <Sparkles size={13} />
+                  <div className="p-1 rounded-md bg-[#F4F4F5] dark:bg-[#18181B] text-[#52525B] dark:text-[#A1A1AA]">
+                    <Info size={13} />
                   </div>
                 )}
               </div>

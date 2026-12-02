@@ -14,9 +14,7 @@ import {
   Code2,
   Cpu,
   Layers,
-  Sparkles,
   BookOpen,
-  Send,
   UserCheck,
   Zap,
 } from 'lucide-react';
@@ -54,11 +52,11 @@ export default function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
 
-  const { playClick, playHover, playModalOpen } = useSound();
+  const { playClick, playHover } = useSound();
   const { theme, toggleTheme } = useTheme();
   const { toast } = useToast();
 
-  const scrollToSection = (id: string) => {
+  const scrollToSection = React.useCallback((id: string) => {
     onClose();
     setTimeout(() => {
       const el = document.getElementById(id);
@@ -66,7 +64,7 @@ export default function CommandPalette({
         el.scrollIntoView({ behavior: 'smooth' });
       }
     }, 50);
-  };
+  }, [onClose]);
 
   const items: PaletteItem[] = useMemo(() => {
     const list: PaletteItem[] = [
@@ -76,24 +74,33 @@ export default function CommandPalette({
         category: 'NAVIGATION',
         title: '00 // Overview & Identity',
         subtitle: 'Sajal Malhotra · Software Engineer · NIT Jalandhar',
-        icon: <Layers size={14} className="text-emerald-500" />,
+        icon: <Layers size={14} className="text-amber-600 dark:text-amber-500" />,
         action: () => scrollToSection('intro'),
       },
       {
         id: 'nav-projects',
         category: 'NAVIGATION',
         title: '02 // Selected Systems',
-        subtitle: 'Distributed systems, real-time protocols, and applied ML',
-        icon: <Code2 size={14} className="text-blue-500" />,
+        subtitle: 'Pairfect, JobPilot AI, DSA Lecture RAG, Cybernauts Arena, and applied ML',
+        icon: <Code2 size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
         shortcut: 'G P',
         action: () => scrollToSection('projects'),
       },
       {
+        id: 'nav-experience',
+        category: 'NAVIGATION',
+        title: '03 // Background & Experience',
+        subtitle: 'NIT Jalandhar, Cybernauts Core Member, and shipped software timeline',
+        icon: <Layers size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
+        shortcut: 'G E',
+        action: () => scrollToSection('experience'),
+      },
+      {
         id: 'nav-skills',
         category: 'NAVIGATION',
-        title: '03 // Dual Spectrum & Perspective',
-        subtitle: 'Engineering arsenal vs NITJ FMC Runway & Stage Architecture',
-        icon: <Cpu size={14} className="text-purple-500" />,
+        title: '04 // Stack & Disciplines',
+        subtitle: 'Engineering stack vs NITJ FMC Runway & Stage work',
+        icon: <Cpu size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
         action: () => scrollToSection('skills'),
       },
       {
@@ -101,30 +108,30 @@ export default function CommandPalette({
         category: 'NAVIGATION',
         title: 'ML Lab // Neural Net Decision Boundary Playground',
         subtitle: 'Interactive 2D multi-layer perceptron running backpropagation at 60fps',
-        icon: <Zap size={14} className="text-emerald-500" />,
+        icon: <Zap size={14} className="text-amber-600 dark:text-amber-500" />,
         shortcut: 'G N',
         action: () => scrollToSection('ml-lab'),
       },
       {
         id: 'nav-guestbook',
         category: 'NAVIGATION',
-        title: '04 // Visitor Registry & Guestbook',
+        title: '05 // Visitor Registry & Guestbook',
         subtitle: 'Sign the dossier with Kokonut UI vector physics pen',
-        icon: <Sparkles size={14} className="text-amber-500" />,
+        icon: <BookOpen size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
         shortcut: 'G G',
         action: () => scrollToSection('guestbook'),
       },
       {
         id: 'nav-contact',
         category: 'NAVIGATION',
-        title: '05 // Opportunities & Contact',
+        title: '06 // Contact & Opportunities',
         subtitle: 'Direct outreach, email relay, and collaboration',
-        icon: <Mail size={14} className="text-rose-500" />,
+        icon: <Mail size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
         shortcut: 'G C',
         action: () => scrollToSection('contact'),
       },
 
-      // ── REAL PROJECTS (8 Flagship Systems)
+      // ── REAL PROJECTS
       ...projects.map((p) => ({
         id: `prj-${p.id}`,
         category: 'PROJECTS' as const,
@@ -144,7 +151,7 @@ export default function CommandPalette({
         category: 'ACTIONS',
         title: 'Copy Email Address',
         subtitle: 'malhotrasajal243@gmail.com',
-        icon: <Mail size={14} className="text-emerald-500" />,
+        icon: <Mail size={14} className="text-amber-600 dark:text-amber-500" />,
         shortcut: 'C E',
         action: async () => {
           try {
@@ -163,7 +170,7 @@ export default function CommandPalette({
         category: 'ACTIONS',
         title: 'Download Official Resume',
         subtitle: 'Sajal Malhotra · B.Tech IT NIT Jalandhar (PDF)',
-        icon: <Download size={14} className="text-blue-500" />,
+        icon: <Download size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
         shortcut: 'D R',
         action: () => {
           const link = document.createElement('a');
@@ -185,7 +192,7 @@ export default function CommandPalette({
         category: 'ACTIONS',
         title: 'Save Contact to Address Book',
         subtitle: 'Download vCard (Sajal_Malhotra.vcf)',
-        icon: <UserCheck size={14} className="text-indigo-500" />,
+        icon: <UserCheck size={14} className="text-[#52525B] dark:text-[#A1A1AA]" />,
         action: () => {
           const vCardContent = [
             'BEGIN:VCARD',
@@ -224,7 +231,7 @@ export default function CommandPalette({
         category: 'ACTIONS',
         title: 'Open Developer Terminal Shell',
         subtitle: 'Interactive workstation CLI environment with command suite',
-        icon: <Terminal size={14} className="text-amber-500" />,
+        icon: <Terminal size={14} className="text-amber-600 dark:text-amber-500" />,
         shortcut: '~',
         action: () => {
           onClose();
@@ -236,7 +243,7 @@ export default function CommandPalette({
         category: 'ACTIONS',
         title: `Switch to ${theme === 'dark' ? 'Light Atelier' : 'Dark Obsidian'} Mode`,
         subtitle: 'Toggle theme or pull tactile ceiling lamp',
-        icon: theme === 'dark' ? <Sun size={14} className="text-amber-400" /> : <Moon size={14} className="text-blue-500" />,
+        icon: theme === 'dark' ? <Sun size={14} className="text-amber-500" /> : <Moon size={14} className="text-[#52525B]" />,
         shortcut: 'L',
         action: () => {
           toggleTheme();
@@ -250,7 +257,7 @@ export default function CommandPalette({
     ];
 
     return list;
-  }, [theme, toggleTheme, toast, onClose, onOpenTerminal, onOpenProjectModal]);
+  }, [theme, toggleTheme, toast, onClose, onOpenTerminal, onOpenProjectModal, scrollToSection]);
 
   const filteredItems = useMemo(() => {
     if (!query.trim()) return items;
@@ -263,11 +270,6 @@ export default function CommandPalette({
         (item.shortcut && item.shortcut.toLowerCase().includes(q))
     );
   }, [items, query]);
-
-  // Reset selected index when query changes
-  useEffect(() => {
-    setSelectedIndex(0);
-  }, [query]);
 
   // Focus input on open
   useEffect(() => {
@@ -325,6 +327,9 @@ export default function CommandPalette({
         className="fixed inset-0 z-[140] flex items-start justify-center pt-16 sm:pt-24 px-3 sm:px-4 bg-black/60 dark:bg-black/85 backdrop-blur-md select-none font-sans"
       >
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Command palette"
           onClick={(e) => e.stopPropagation()}
           initial={{ opacity: 0, scale: 0.96, y: -12 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -339,19 +344,25 @@ export default function CommandPalette({
               ref={inputRef}
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSelectedIndex(0);
+              }}
               placeholder="Search projects, skills, commands, or jump to section..."
               className="flex-1 bg-transparent text-[#09090B] dark:text-[#EDEDED] text-sm outline-none placeholder-[#71717A] dark:placeholder-[#71717A] font-sans"
             />
             {query ? (
               <button
-                onClick={() => setQuery('')}
+                onClick={() => {
+                  setQuery('');
+                  setSelectedIndex(0);
+                }}
                 className="p-1 rounded-md text-[#71717A] hover:text-[#09090B] dark:hover:text-white transition-colors cursor-pointer mr-2"
               >
                 <X size={14} />
               </button>
             ) : null}
-            <kbd className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA] hidden sm:inline-block">
+            <kbd className="px-2 py-0.5 rounded-md bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA] hidden sm:inline-block">
               ESC
             </kbd>
           </div>
@@ -391,7 +402,7 @@ export default function CommandPalette({
                       <div className="min-w-0">
                         <div className="text-xs font-bold font-sans tracking-tight truncate flex items-center gap-2">
                           <span>{item.title}</span>
-                          <span className="text-[9px] font-mono font-medium text-[#71717A] dark:text-[#8E92A2] uppercase tracking-wider hidden sm:inline">
+                          <span className="text-[11px] font-mono font-medium text-[#71717A] dark:text-[#8E92A2] uppercase tracking-wider hidden sm:inline">
                             [{item.category}]
                           </span>
                         </div>
@@ -403,7 +414,7 @@ export default function CommandPalette({
 
                     <div className="flex items-center gap-2 shrink-0">
                       {item.shortcut && (
-                        <kbd className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[9.5px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
+                        <kbd className="px-2 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
                           {item.shortcut}
                         </kbd>
                       )}
@@ -423,23 +434,23 @@ export default function CommandPalette({
           </div>
 
           {/* ── FOOTER STATUS BAR ── */}
-          <div className="px-4 py-2.5 bg-[#FAFAFC] dark:bg-[#0A0B0D] border-t border-[#E2E4E8] dark:border-[#22242B] flex items-center justify-between text-[10.5px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
+          <div className="px-4 py-2.5 bg-[#FAFAFC] dark:bg-[#0A0B0D] border-t border-[#E2E4E8] dark:border-[#22242B] flex items-center justify-between text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
             <div className="flex items-center gap-3">
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[9px]">↑↓</kbd>
+                <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[11px]">↑↓</kbd>
                 <span>navigate</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[9px]">↵</kbd>
+                <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[11px]">↵</kbd>
                 <span>select</span>
               </span>
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[9px]">esc</kbd>
+                <kbd className="px-1.5 py-0.5 rounded bg-black/5 dark:bg-white/5 border border-[#E2E4E8] dark:border-[#27272A] text-[11px]">esc</kbd>
                 <span>close</span>
               </span>
             </div>
 
-            <div className="text-[10px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest hidden sm:inline">
+            <div className="text-[11px] font-bold text-amber-600 dark:text-amber-500 uppercase tracking-widest hidden sm:inline">
               SAJDEX PALETTE
             </div>
           </div>

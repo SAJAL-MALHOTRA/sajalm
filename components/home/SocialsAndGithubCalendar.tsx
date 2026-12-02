@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { sajalContributionsData, DayContribution } from '@/data/githubContributions';
 import { profile } from '@/data/profile';
 import { useSound } from '@/hooks/useSound';
@@ -25,28 +25,27 @@ const DARK_COLORS: Record<number, string> = {
   4: '#39D353',
 };
 
-// Month legends and column offsets across 53 weeks
-const MONTH_LABELS = [
-  { label: 'Nov', x: 0 },
-  { label: 'Dec', x: 50 },
-  { label: 'Jan', x: 100 },
-  { label: 'Feb', x: 162.5 },
-  { label: 'Mar', x: 212.5 },
-  { label: 'Apr', x: 262.5 },
-  { label: 'May', x: 312.5 },
-  { label: 'Jun', x: 375 },
-  { label: 'Jul', x: 425 },
-  { label: 'Aug', x: 475 },
-  { label: 'Sep', x: 537.5 },
-  { label: 'Oct', x: 587.5 },
-  { label: 'Nov', x: 650 },
-];
+const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 export default function SocialsAndGithubCalendar() {
   const [data, setData] = useState<{ total: number; contributions: DayContribution[] }>(sajalContributionsData);
   const [inspectedDay, setInspectedDay] = useState<{ date: string; count: number } | null>(null);
+  const calendarScrollRef = useRef<HTMLDivElement>(null);
 
   const { playClick, playHover } = useSound();
+
+  // Scroll narrow screens to most recent active months on mount / narrow resize
+  useEffect(() => {
+    const syncScrollRight = () => {
+      const el = calendarScrollRef.current;
+      if (el && el.scrollWidth > el.clientWidth) {
+        el.scrollLeft = el.scrollWidth - el.clientWidth;
+      }
+    };
+    syncScrollRight();
+    window.addEventListener('resize', syncScrollRight, { passive: true });
+    return () => window.removeEventListener('resize', syncScrollRight);
+  }, [data.contributions.length]);
 
   // Background fetch for fresh live contributions (with resilient fallback to bundled data)
   useEffect(() => {
@@ -97,6 +96,25 @@ export default function SocialsAndGithubCalendar() {
 
   const contributions = data.contributions;
 
+  const monthLabels = useMemo(() => {
+    const labels: { label: string; x: number }[] = [];
+    let lastMonth = -1;
+    let lastX = -32;
+
+    contributions.forEach((item, idx) => {
+      if (idx % 7 !== 0 && idx !== 0) return;
+      const monthIdx = Number(item.date.split('-')[1]) - 1;
+      const x = Math.floor(idx / 7) * 12.5;
+      if (!Number.isNaN(monthIdx) && monthIdx !== lastMonth && x - lastX >= 28) {
+        labels.push({ label: MONTH_NAMES[monthIdx] || '', x });
+        lastMonth = monthIdx;
+        lastX = x;
+      }
+    });
+
+    return labels;
+  }, [contributions]);
+
   // Render SVG calendar grid
   const renderCalendarSvg = (isDark: boolean) => {
     const colors = isDark ? DARK_COLORS : LIGHT_COLORS;
@@ -109,9 +127,9 @@ export default function SocialsAndGithubCalendar() {
         viewBox="0 0 665 116"
         className="w-[665px] h-[116px] select-none block shrink-0"
       >
-        {/* Month labels */}
-        <g className="text-[10px] font-mono fill-[#71717A] dark:fill-[#A1A1AA]">
-          {MONTH_LABELS.map((m) => (
+        {/* Dynamic Month Labels Aligned with Contribution Columns */}
+        <g className="text-[11px] font-mono fill-[#71717A] dark:fill-[#A1A1AA]">
+          {monthLabels.map((m) => (
             <text key={`${m.label}-${m.x}`} x={m.x} y="11" textAnchor="start">
               {m.label}
             </text>
@@ -138,7 +156,7 @@ export default function SocialsAndGithubCalendar() {
                 rx="2"
                 ry="2"
                 fill={fill}
-                stroke={isSelected ? '#38BDF8' : stroke}
+                stroke={isSelected ? (isDark ? '#F59E0B' : '#D97706') : stroke}
                 strokeWidth={isSelected ? '1.5' : '1'}
                 data-date={item.date}
                 data-count={item.count}
@@ -162,7 +180,7 @@ export default function SocialsAndGithubCalendar() {
   };
 
   return (
-    <section className="w-full max-w-[1020px] mx-auto py-6 select-none space-y-5">
+    <section className="w-full min-w-0 max-w-[1020px] mx-auto py-6 select-none space-y-5">
       
       {/* ── THIN ARCHITECTURAL DIVIDER ── */}
       <div className="w-full border-t border-[#E2E4E8] dark:border-[#22242B]" />
@@ -241,7 +259,7 @@ export default function SocialsAndGithubCalendar() {
       </div>
 
       {/* ── GITHUB ACTIVITY FULL-WIDTH CARD (ZERO LAYOUT SHIFT, ZERO FLICKER) ── */}
-      <div className="w-full p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] flex flex-col justify-between gap-4 shadow-2xs">
+      <div className="w-full min-w-0 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] flex flex-col justify-between gap-4 shadow-2xs overflow-hidden">
         <div className="flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
           <span className="font-semibold text-[#09090B] dark:text-[#FAFAFA] text-sm font-sans">
             GitHub Annual Contributions
@@ -251,7 +269,10 @@ export default function SocialsAndGithubCalendar() {
           </span>
         </div>
 
-        <div className="w-full overflow-x-auto no-scrollbar pb-1 touch-pan-x overscroll-x-contain flex items-center justify-center">
+        <div
+          ref={calendarScrollRef}
+          className="w-full min-w-0 overflow-x-auto no-scrollbar pb-1 touch-pan-x overscroll-x-contain flex items-center sm:justify-center"
+        >
           {/* Light Mode SVG */}
           <div className="block dark:hidden w-[665px] h-[116px] shrink-0 mx-auto">
             {renderCalendarSvg(false)}
@@ -293,7 +314,7 @@ export default function SocialsAndGithubCalendar() {
               <ArrowUpRight size={11} />
             </a>
 
-            <div className="flex items-center gap-1.5 text-[10.5px]">
+            <div className="flex items-center gap-1.5 text-[11px]">
               <span>Less</span>
               <div className="flex items-center gap-[2.5px] dark:hidden">
                 {[0, 1, 2, 3, 4].map((lvl) => (

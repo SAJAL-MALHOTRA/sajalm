@@ -5,148 +5,8 @@ export interface DayContribution {
 }
 
 export const sajalContributionsData: { total: number; contributions: DayContribution[] } = {
-  "total": 420,
+  "total": 566,
   "contributions": [
-    {
-      "date": "2025-11-02",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-03",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-04",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-05",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-06",
-      "count": 1,
-      "level": 1
-    },
-    {
-      "date": "2025-11-07",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-08",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-09",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-10",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-11",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-12",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-13",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-14",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-15",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-16",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-17",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-18",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-19",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-20",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-21",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-22",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-23",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-24",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-25",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-26",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-27",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-28",
-      "count": 0,
-      "level": 0
-    },
-    {
-      "date": "2025-11-29",
-      "count": 0,
-      "level": 0
-    },
     {
       "date": "2025-11-30",
       "count": 0,
@@ -1305,7 +1165,7 @@ export const sajalContributionsData: { total: number; contributions: DayContribu
     {
       "date": "2026-07-19",
       "count": 24,
-      "level": 4
+      "level": 3
     },
     {
       "date": "2026-07-20",
@@ -1565,7 +1425,7 @@ export const sajalContributionsData: { total: number; contributions: DayContribu
     {
       "date": "2026-09-09",
       "count": 16,
-      "level": 3
+      "level": 2
     },
     {
       "date": "2026-09-10",
@@ -1675,7 +1535,7 @@ export const sajalContributionsData: { total: number; contributions: DayContribu
     {
       "date": "2026-10-01",
       "count": 8,
-      "level": 2
+      "level": 1
     },
     {
       "date": "2026-10-02",
@@ -1854,8 +1714,138 @@ export const sajalContributionsData: { total: number; contributions: DayContribu
     },
     {
       "date": "2026-11-06",
-      "count": 12,
+      "count": 33,
+      "level": 4
+    },
+    {
+      "date": "2026-11-07",
+      "count": 14,
       "level": 2
+    },
+    {
+      "date": "2026-11-08",
+      "count": 13,
+      "level": 2
+    },
+    {
+      "date": "2026-11-09",
+      "count": 20,
+      "level": 3
+    },
+    {
+      "date": "2026-11-10",
+      "count": 4,
+      "level": 1
+    },
+    {
+      "date": "2026-11-11",
+      "count": 4,
+      "level": 1
+    },
+    {
+      "date": "2026-11-12",
+      "count": 17,
+      "level": 3
+    },
+    {
+      "date": "2026-11-13",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-11-14",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-15",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-16",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-17",
+      "count": 24,
+      "level": 3
+    },
+    {
+      "date": "2026-11-18",
+      "count": 25,
+      "level": 4
+    },
+    {
+      "date": "2026-11-19",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-11-20",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-21",
+      "count": 2,
+      "level": 1
+    },
+    {
+      "date": "2026-11-22",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-23",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-24",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-25",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-26",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-27",
+      "count": 1,
+      "level": 1
+    },
+    {
+      "date": "2026-11-28",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-29",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-11-30",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-12-01",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-12-02",
+      "count": 0,
+      "level": 0
     }
   ]
 };

@@ -5,6 +5,7 @@ import NavigationHeader from '@/components/home/NavigationHeader';
 import EditorialHero from '@/components/home/EditorialHero';
 import SocialsAndGithubCalendar from '@/components/home/SocialsAndGithubCalendar';
 import ProjectsSection from '@/components/home/ProjectsSection';
+import ExperienceSection from '@/components/home/ExperienceSection';
 import DualSpectrum from '@/components/home/DualSpectrum';
 import VisitorRegistry from '@/components/home/VisitorRegistry';
 import OpportunitiesSection from '@/components/home/OpportunitiesSection';
@@ -95,14 +96,14 @@ export default function Home() {
   return (
     <ToastProvider>
       <SmoothScroll>
-        <div className="min-h-screen w-full bg-[#FAFAFA] dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] font-sans antialiased selection:bg-amber-500/20 selection:text-[#09090B] dark:selection:text-white flex flex-col items-center relative overflow-x-hidden">
+        <div className="min-h-screen w-full bg-[#FAFAFA] dark:bg-[#09090B] text-[#09090B] dark:text-[#FAFAFA] font-sans antialiased selection:bg-amber-500/20 selection:text-[#09090B] dark:selection:text-white flex flex-col items-center relative overflow-x-clip">
         
         {/* ── SUBTLE NEUTRAL CANVAS TEXTURE (ZERO RADIAL GLOWS / GRADIENTS) ── */}
         <div className="fixed inset-0 bg-[radial-gradient(#E4E4E7_1px,transparent_1px)] dark:bg-[radial-gradient(#1E1E24_1px,transparent_1px)] [background-size:24px_24px] opacity-35 dark:opacity-30 pointer-events-none -z-10" />
 
         {/* ── ON-SCREEN TACTILE CEILING PULL-CORD LAMP (GLOBAL THEME SWITCHER) ── */}
         <div
-          className="fixed top-0 z-50 pointer-events-none select-none transition-transform duration-300 origin-top scale-[0.7] sm:scale-80 md:scale-90"
+          className="hidden xl:block fixed top-0 z-50 pointer-events-none select-none transition-transform duration-300 origin-top scale-90"
           style={{
             right: 'max(-15px, calc((100vw - 1020px) / 2 - 195px))',
           }}
@@ -126,7 +127,7 @@ export default function Home() {
         />
 
       {/* ── MAIN EDITORIAL SCROLLING CONTAINER ── */}
-      <main className="relative z-10 w-full flex flex-col items-center px-4 sm:px-6">
+      <main className="relative z-10 w-full min-w-0 flex flex-col items-center px-4 sm:px-6">
         
         {/* 0. Hero: Editorial Introduction & Operator Dossier */}
         <EditorialHero
@@ -137,7 +138,7 @@ export default function Home() {
         {/* 01 // SOCIALS & GITHUB ACTIVITY CALENDAR (SEAMLESS IN LIGHT & DARK MODE) */}
         <SocialsAndGithubCalendar />
 
-        {/* 02 // SHIPPED SYSTEMS: Flagship Architectural Showcase */}
+        {/* 02 // SHIPPED SYSTEMS: Pairfect Flagship + Clean Editorial Grid */}
         <ProjectsSection
           onOpenProjectModal={(id) => {
             playModalOpen();
@@ -145,13 +146,16 @@ export default function Home() {
           }}
         />
 
-        {/* 03 // THE DUAL SPECTRUM: Technical Arsenal + Creative Orbit */}
+        {/* 03 // BACKGROUND & EXPERIENCE TIMELINE (ORIGIN UI ADAPTATION) */}
+        <ExperienceSection />
+
+        {/* 04 // THE DUAL SPECTRUM: Technical Arsenal + Creative Orbit */}
         <DualSpectrum />
 
-        {/* 04 // VISITOR REGISTRY & GUESTBOOK (KOKONUT UI SIGNATURE PAD) */}
+        {/* 05 // VISITOR REGISTRY & GUESTBOOK */}
         <VisitorRegistry />
 
-        {/* 05 // OPPORTUNITIES & DISPATCH: Direct Contact Hub */}
+        {/* 06 // OPPORTUNITIES & DISPATCH */}
         <OpportunitiesSection />
 
       </main>
@@ -177,6 +181,7 @@ export default function Home() {
       {/* ── PROJECT ARCHITECTURE SPEC MODAL ── */}
       {activeModalProject && (
         <ProjectModal
+          key={activeModalProject.id}
           project={activeModalProject}
           onClose={() => setModalProjectId(null)}
         />

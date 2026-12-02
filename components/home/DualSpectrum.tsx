@@ -97,14 +97,14 @@ export default function DualSpectrum() {
   ];
 
   return (
-    <section id="skills" className="w-full max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
+    <section id="skills" className="w-full min-w-0 max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
       
       {/* ── SECTION HEADER & TWO-STATE MATRIX SWITCHER ── */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E4E4E7] dark:border-[#27272A] pb-4 gap-4">
         <div className="space-y-1">
           <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span>03 // Stack &amp; Disciplines</span>
+            <span>04 // Stack &amp; Disciplines</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
             Engineering &amp; Creative Work.

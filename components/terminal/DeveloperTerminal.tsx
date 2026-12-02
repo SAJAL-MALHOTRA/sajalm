@@ -113,7 +113,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       responseNode = (
         <div className="space-y-2 pt-1 font-mono text-xs">
           <div className="font-semibold text-white">sajal@portfolio:~$ ls projects</div>
-          <div className="text-emerald-400 font-mono tracking-wide">
+          <div className="text-amber-400 font-mono tracking-wide">
             pairfect/&nbsp;&nbsp;&nbsp;&nbsp;cybernauts-arena/&nbsp;&nbsp;&nbsp;&nbsp;dsa-lecture-rag/&nbsp;&nbsp;&nbsp;&nbsp;cv-challenge/
           </div>
           <div className="text-[#62636C] text-[11px] pt-1">
@@ -126,7 +126,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
         window.open(profile.links.resume, '_blank');
       }
       responseNode = (
-        <div className="space-y-1 text-xs text-emerald-400 font-mono">
+        <div className="space-y-1 text-xs text-amber-400 font-mono">
           <div>[200 OK] Fetching verified curriculum vitae...</div>
           <div className="text-[#9E9EA8]">Opened resume PDF in a new tab.</div>
         </div>
@@ -135,11 +135,11 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       responseNode = (
         <div className="space-y-1.5 pt-1 font-mono text-xs text-[#9E9EA8]">
           <div className="font-semibold text-white">Verified Engineering Telemetry:</div>
-          <div><span className="text-emerald-400 font-bold">NIT Jalandhar:</span> B.Tech IT &apos;29 · CGPA 8.13</div>
-          <div><span className="text-emerald-400 font-bold">Pairfect Engine:</span> 45ms median TTFT · 77 type-safe routes · 200+ users</div>
-          <div><span className="text-emerald-400 font-bold">Cybernauts Arena:</span> 16-node zero-drift sync · 2.5s jitter buffer</div>
-          <div><span className="text-emerald-400 font-bold">National CV Challenge:</span> Rank #16 / 227 (Top 7%, 0.211 Score, Best Solution)</div>
-          <div><span className="text-emerald-400 font-bold">DSA Lecture RAG:</span> 104-query benchmark · 30.0% Hit@3 · &lt;50ms latency</div>
+          <div><span className="text-amber-400 font-bold">NIT Jalandhar:</span> B.Tech IT &apos;29 · CGPA 8.13</div>
+          <div><span className="text-amber-400 font-bold">Pairfect Engine:</span> 45ms median TTFT · 77 type-safe routes · 200+ users</div>
+          <div><span className="text-amber-400 font-bold">Cybernauts Arena:</span> 16-node zero-drift sync · 2.5s jitter buffer</div>
+          <div><span className="text-amber-400 font-bold">National CV Challenge:</span> Rank #16 / 227 (Top 7%, 0.211 Score, Best Solution)</div>
+          <div><span className="text-amber-400 font-bold">DSA Lecture RAG:</span> 104-query benchmark · 30.0% Hit@3 · &lt;50ms latency</div>
         </div>
       );
     } else if (lowerCmd === 'benchmarks' || lowerCmd === 'perf') {
@@ -149,19 +149,19 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
           <div className="border border-white/10 rounded-lg p-2.5 bg-black/40 space-y-1.5 text-[11px]">
             <div className="text-white flex justify-between items-center">
               <span>[Groq Llama-3-8B TTFT]</span>
-              <span className="text-emerald-400 font-semibold">45ms p50 · 82ms p95</span>
+              <span className="text-amber-400 font-semibold">45ms p50 · 82ms p95</span>
             </div>
             <div className="text-white flex justify-between items-center">
               <span>[Supabase WebSocket Sync]</span>
-              <span className="text-emerald-400 font-semibold">18ms p50 · 34ms p95</span>
+              <span className="text-amber-400 font-semibold">18ms p50 · 34ms p95</span>
             </div>
             <div className="text-white flex justify-between items-center">
               <span>[RAG BM25 + Dense RRF]</span>
-              <span className="text-emerald-400 font-semibold">&lt;50ms search latency</span>
+              <span className="text-amber-400 font-semibold">&lt;50ms search latency</span>
             </div>
             <div className="text-white flex justify-between items-center">
               <span>[Arena Display Master Clock]</span>
-              <span className="text-emerald-400 font-semibold">&lt;16ms frame sync</span>
+              <span className="text-amber-400 font-semibold">&lt;16ms frame sync</span>
             </div>
           </div>
         </div>
@@ -175,7 +175,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
     } else if (lowerCmd === 'sysinfo' || lowerCmd === 'neofetch') {
       responseNode = (
         <div className="grid grid-cols-12 gap-3 pt-1 text-xs font-mono text-[#9E9EA8]">
-          <div className="col-span-4 text-emerald-400 text-[10px] leading-tight select-none font-bold">
+          <div className="col-span-4 text-amber-400 text-[11px] leading-tight select-none font-bold">
             {`  /\\_/\\ \n ( o.o )\n  > ^ < \nSAJDEX-OS`}
           </div>
           <div className="col-span-8 space-y-0.5 text-[11px]">
@@ -183,7 +183,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
             <div><span className="text-white font-bold">Host:</span> NIT Jalandhar (IT Dept)</div>
             <div><span className="text-white font-bold">Kernel:</span> Linux 6.8.0-sysarch (x86_64)</div>
             <div><span className="text-white font-bold">Runtime:</span> Node 20 · Go 1.22 · PyTorch 2.2 · Python 3.11</div>
-            <div><span className="text-white font-bold">Telemetry:</span> 99.98% 90-Day Uptime · 4 Active Services</div>
+            <div><span className="text-white font-bold">Telemetry:</span> 45ms Median TTFT · 4 Active Services</div>
           </div>
         </div>
       );
@@ -192,10 +192,10 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
         <div className="space-y-1.5 pt-1 text-xs font-mono text-[#9E9EA8]">
           <div className="text-white font-semibold">Active Production Service Listeners:</div>
           <div className="space-y-1 text-[11px]">
-            <div className="text-emerald-400">● tcp :443 [PAIRFECT_WS] ESTABLISHED (200+ clients)</div>
-            <div className="text-emerald-400">● tcp :8000 [FASTAPI_RAG] LISTEN (FAISS + BM25Okapi)</div>
-            <div className="text-emerald-400">● udp :3478 [ARENA_EPOCH] ACTIVE (16-desk mesh)</div>
-            <div className="text-emerald-400">● tcp :443 [EDGE_CDN] HIT_RATE 98.4%</div>
+            <div className="text-amber-400">● tcp :443 [PAIRFECT_WS] ESTABLISHED (200+ clients)</div>
+            <div className="text-amber-400">● tcp :8000 [FASTAPI_RAG] LISTEN (FAISS + BM25Okapi)</div>
+            <div className="text-amber-400">● udp :3478 [ARENA_EPOCH] ACTIVE (16-desk mesh)</div>
+            <div className="text-amber-400">● tcp :443 [EDGE_CDN] STATIC EXPORT</div>
           </div>
         </div>
       );
@@ -210,13 +210,13 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       if (proj) {
         if (onOpenModalProject) onOpenModalProject(proj.id);
         responseNode = (
-          <div className="space-y-1 text-xs text-emerald-400 font-mono">
+          <div className="space-y-1 text-xs text-amber-400 font-mono">
             <div>Opening architecture dossier: {proj.id} ({proj.name})</div>
           </div>
         );
       } else {
         responseNode = (
-          <div className="text-xs text-red-400 font-mono">
+          <div className="text-xs text-[#A1A1AA] font-mono">
             Project &apos;{targetQuery}&apos; not found. Type &apos;ls projects&apos; for list.
           </div>
         );
@@ -238,13 +238,13 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
             </div>
             <div>
               <span className="text-[#62636C]">GitHub: </span>
-              <a href={profile.links.github} target="_blank" rel="noreferrer" className="text-[#38BDF8] hover:underline">
+              <a href={profile.links.github} target="_blank" rel="noreferrer" className="text-amber-400 hover:underline">
                 {profile.links.github}
               </a>
             </div>
             <div>
               <span className="text-[#62636C]">LinkedIn: </span>
-              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="text-[#38BDF8] hover:underline">
+              <a href={profile.links.linkedin} target="_blank" rel="noreferrer" className="text-amber-400 hover:underline">
                 {profile.links.linkedin}
               </a>
             </div>
@@ -282,8 +282,8 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       responseNode = (
         <div className="space-y-2 pt-1 font-mono text-xs">
           <div className="font-semibold text-white">Current Rotation // SS26</div>
-          <div className="text-[#9E9EA8]"><span className="text-emerald-400 font-bold">On the Desk:</span> {profile.rotation.building}</div>
-          <div className="text-[#9E9EA8]"><span className="text-amber-400 font-bold">On the Rack:</span> {profile.rotation.wearing}</div>
+          <div className="text-[#9E9EA8]"><span className="text-amber-400 font-bold">On the Desk:</span> {profile.rotation.building}</div>
+          <div className="text-[#9E9EA8]"><span className="text-white font-bold">On the Rack:</span> {profile.rotation.wearing}</div>
           <div className="text-[#9E9EA8]"><span className="text-white font-bold">Audio Track:</span> {profile.rotation.listening}</div>
         </div>
       );
@@ -294,7 +294,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       }
       responseNode = (
         <div className="space-y-1.5 pt-1 font-mono text-xs text-[#9E9EA8]">
-          <div className="text-cyan-400 font-bold">[SELECTED SYSTEMS &amp; ARCHITECTURES]</div>
+          <div className="text-amber-400 font-bold">[SELECTED SYSTEMS &amp; ARCHITECTURES]</div>
           <div className="text-white">Jumped to Selected Systems in Section 02.</div>
         </div>
       );
@@ -305,7 +305,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       }
       responseNode = (
         <div className="space-y-1.5 pt-1 font-mono text-xs text-[#9E9EA8]">
-          <div className="text-emerald-400 font-bold">[ML ENGINE LAUNCHED]</div>
+          <div className="text-amber-400 font-bold">[ML ENGINE LAUNCHED]</div>
           <div className="text-white">Jumped to Decision Boundary Contour Classifier in Section 03.</div>
           <div className="text-[11px] text-[#71717A]">
             Architecture: 2-layer MLP (Input: 2 → Hidden: 6 → Output: 1) running backpropagation at 60fps.
@@ -332,7 +332,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       );
     } else {
       responseNode = (
-        <div className="text-xs text-red-400">
+        <div className="text-xs text-amber-400">
           zsh: command not found: {cmdStr}. Type &apos;help&apos; for list.
         </div>
       );
@@ -344,17 +344,16 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
   return (
     <div
       onClick={() => { if (!isBooting) inputRef.current?.focus(); }}
-      className="w-full h-full bg-[#111216] border border-white/10 rounded-2xl overflow-hidden font-mono select-text flex flex-col justify-between cursor-text shadow-xl relative min-h-[340px]"
+      className="w-full h-full bg-[#111114] border border-[#27272A] rounded-2xl overflow-hidden font-mono select-text flex flex-col justify-between cursor-text shadow-xl relative min-h-[340px]"
     >
-      {/* Native macOS Header */}
-      <div className="h-9 sm:h-10 px-3 sm:px-4 bg-[#16181F] border-b border-white/[0.06] flex items-center justify-between select-none shrink-0">
-        <div className="flex items-center gap-1.5 sm:gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#E5484D]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#F5A623]" />
-          <span className="w-2.5 h-2.5 rounded-full bg-[#30A46C]" />
+      {/* Clean Terminal Header (Zero Fake Chrome Dots) */}
+      <div className="h-9 sm:h-10 px-3 sm:px-4 bg-[#18181B] border-b border-[#27272A] flex items-center justify-between select-none shrink-0">
+        <div className="flex items-center gap-2 text-[11px] text-[#A1A1AA]">
+          <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
+          <TerminalIcon size={12} className="text-amber-500" />
         </div>
 
-        <div className="text-[11px] sm:text-xs text-[#9E9EA8] font-medium flex items-center gap-1.5 truncate">
+        <div className="text-[11px] sm:text-xs text-[#A1A1AA] font-medium flex items-center gap-1.5 truncate">
           <span>sajal@portfolio ~ (zsh)</span>
         </div>
 
@@ -395,9 +394,9 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
       </div>
 
       {/* Quick Run Chips */}
-      <div className="absolute bottom-2 sm:bottom-3 left-2.5 right-2.5 sm:left-4 sm:right-4 border-t border-white/[0.06] pt-2 sm:pt-3 bg-[#111216]">
+      <div className="absolute bottom-2 sm:bottom-3 left-2.5 right-2.5 sm:left-4 sm:right-4 border-t border-[#27272A] pt-2 sm:pt-3 bg-[#111114]">
         <div className="flex items-center gap-1 sm:gap-1.5 text-xs flex-wrap">
-          <span className="text-[#62636C] text-[10px] sm:text-[11px]">Run:</span>
+          <span className="text-[#71717A] text-[11px]">Run:</span>
           {['cat about', 'ls projects', 'fetch resume', 'ping stats', 'contact', 'clear'].map((cmd) => (
             <button
               key={cmd}
@@ -405,7 +404,7 @@ export default function DeveloperTerminal({ onOpenModalProject }: DeveloperTermi
                 e.stopPropagation();
                 executeCommand(cmd);
               }}
-              className="px-1.5 sm:px-2 py-0.5 bg-white/[0.04] hover:bg-white/10 rounded text-[10px] sm:text-[11px] text-[#9E9EA8] hover:text-white transition-colors cursor-pointer"
+              className="px-2 py-0.5 bg-white/[0.04] hover:bg-white/10 rounded text-[11px] text-[#A1A1AA] hover:text-white transition-colors cursor-pointer"
             >
               {cmd}
             </button>

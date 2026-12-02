@@ -10,7 +10,6 @@ import {
   CheckCircle2,
   Send,
   RotateCcw,
-  Sparkles,
   ShieldCheck,
   User,
   Briefcase,
@@ -44,32 +43,34 @@ export default function VisitorRegistry() {
   const [mySignature, setMySignature] = useState<SignatureEntry | null>(null);
   const [entries, setEntries] = useState<SignatureEntry[]>([]);
 
-  // Load signatures from localStorage
+  // Load signatures asynchronously after mount to avoid SSR hydration mismatch & synchronous setState warnings
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
-          // Filter out any old mock entries
-          const realEntries = parsed.filter(
-            (e: SignatureEntry) => !e.id.startsWith('SIG-FOUNDER') && !e.id.startsWith('SIG-NITJ')
-          );
-          setEntries(realEntries);
+    const id = requestAnimationFrame(() => {
+      try {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) {
+            const realEntries = parsed.filter(
+              (e: SignatureEntry) => !e.id.startsWith('SIG-FOUNDER') && !e.id.startsWith('SIG-NITJ')
+            );
+            setEntries(realEntries);
+          }
         }
-      }
 
-      const activeUser = localStorage.getItem(ACTIVE_USER_KEY);
-      if (activeUser) {
-        const parsedUser = JSON.parse(activeUser);
-        if (parsedUser && parsedUser.name) {
-          setMySignature(parsedUser);
-          setHasSigned(true);
+        const activeUser = localStorage.getItem(ACTIVE_USER_KEY);
+        if (activeUser) {
+          const parsedUser = JSON.parse(activeUser);
+          if (parsedUser && parsedUser.name) {
+            setMySignature(parsedUser);
+            setHasSigned(true);
+          }
         }
+      } catch {
+        // Ignore localStorage errors
       }
-    } catch {
-      // Ignore localStorage errors
-    }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
   const handleSubmitSignature = async (e: React.FormEvent) => {
@@ -159,14 +160,14 @@ export default function VisitorRegistry() {
   };
 
   return (
-    <section id="guestbook" className="w-full max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
+    <section id="guestbook" className="w-full min-w-0 max-w-[1020px] mx-auto py-12 text-left select-none space-y-6">
       
       {/* ── SECTION HEADER ── */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between border-b border-[#E4E4E7] dark:border-[#27272A] pb-4 gap-4">
         <div className="space-y-1">
           <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-            <span>04 // Visitor Guestbook</span>
+            <span>05 // Visitor Guestbook</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
             Leave your signature.
@@ -204,7 +205,7 @@ export default function VisitorRegistry() {
               <form onSubmit={handleSubmitSignature} className="space-y-3.5">
                 {/* Name Input */}
                 <div className="space-y-1">
-                  <label className="flex items-center gap-1 text-[10.5px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
+                  <label className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
                     <User size={10} />
                     <span>Your Name / Handle *</span>
                   </label>
@@ -220,7 +221,7 @@ export default function VisitorRegistry() {
 
                 {/* Role / Affiliation Input */}
                 <div className="space-y-1">
-                  <label className="flex items-center gap-1 text-[10.5px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
+                  <label className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
                     <Briefcase size={10} />
                     <span>Role / Affiliation (optional)</span>
                   </label>
@@ -235,7 +236,7 @@ export default function VisitorRegistry() {
 
                 {/* Personal Note */}
                 <div className="space-y-1">
-                  <label className="flex items-center gap-1 text-[10.5px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
+                  <label className="flex items-center gap-1 text-[11px] font-mono uppercase tracking-wider text-[#71717A] dark:text-[#A1A1AA]">
                     <MessageSquare size={10} />
                     <span>Quick Note / Thoughts (optional)</span>
                   </label>
@@ -250,7 +251,7 @@ export default function VisitorRegistry() {
 
                 {/* Kokonut UI Signature Pad */}
                 <div className="space-y-1 pt-1">
-                  <div className="flex items-center justify-between text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
                     <span>DRAW SIGNATURE WITH PEN / TOUCH *</span>
                     <span>{signatureSvg ? '● INK CAPTURED' : 'EMPTY'}</span>
                   </div>
@@ -290,7 +291,7 @@ export default function VisitorRegistry() {
 
               {/* Rendered SVG Signature Display */}
               <div className="p-4 rounded-xl bg-[#F8F9FA] dark:bg-[#0D0E12] border border-[#E2E4E8] dark:border-[#22242B] flex flex-col items-center justify-center min-h-[140px] relative overflow-hidden">
-                <span className="absolute top-2 left-2 text-[9px] font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
+                <span className="absolute top-2 left-2 text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
                   AUTHENTICATED VECTOR
                 </span>
                 {mySignature?.signatureSvg ? (
@@ -301,7 +302,7 @@ export default function VisitorRegistry() {
                 ) : (
                   <div className="text-xs font-mono text-[#71717A]">Signature verified.</div>
                 )}
-                <div className="w-full flex items-center justify-between pt-2 border-t border-[#ECEEF2] dark:border-[#22242B] text-[10px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
+                <div className="w-full flex items-center justify-between pt-2 border-t border-[#ECEEF2] dark:border-[#22242B] text-[11px] font-mono text-[#71717A] dark:text-[#A1A1AA]">
                   <span className="font-semibold text-[#09090B] dark:text-white">
                     {mySignature?.name}
                   </span>

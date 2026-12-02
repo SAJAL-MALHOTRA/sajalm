@@ -54,12 +54,12 @@ export default function PhotoLightboxModal({ isOpen, onClose }: PhotoLightboxMod
               />
 
               {/* Bottom Caption */}
-              <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-4 pt-8 flex items-center justify-between text-white font-mono text-xs z-10">
+              <div className="p-4 bg-[#111114] border-t border-[#27272A] flex items-center justify-between text-white font-mono text-xs">
                 <div>
                   <div className="font-sans font-semibold text-white text-sm">{profile.name}</div>
                   <div className="text-[11px] text-[#A1A1AA]">NIT Jalandhar · IT &apos;29</div>
                 </div>
-                <span className="text-[11px] text-amber-400 font-medium">
+                <span className="text-[11px] text-amber-500 font-medium">
                   Jalandhar, IN
                 </span>
               </div>

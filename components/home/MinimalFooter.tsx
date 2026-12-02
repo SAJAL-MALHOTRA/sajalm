@@ -17,18 +17,18 @@ export default function MinimalFooter() {
   useEffect(() => {
     let isMounted = true;
 
-    const cached = typeof window !== 'undefined'
-      ? localStorage.getItem('sajalm-visitor-count')
-      : null;
-    if (cached) {
-      const num = parseInt(cached, 10);
-      if (!isNaN(num) && num < 10000) {
-        setVisitorCount(String(num));
-      }
-    }
-
     async function syncCount(isInitial = false) {
       try {
+        const cached = typeof window !== 'undefined'
+          ? localStorage.getItem('sajalm-visitor-count')
+          : null;
+        if (cached && isMounted) {
+          const num = parseInt(cached, 10);
+          if (!isNaN(num) && num < 10000) {
+            setVisitorCount(String(num));
+          }
+        }
+
         const hasCountedSession = typeof window !== 'undefined' &&
           sessionStorage.getItem('sajalm-session-hit');
 
@@ -63,7 +63,7 @@ export default function MinimalFooter() {
   }, []);
 
   return (
-    <footer className="w-full max-w-[1020px] mx-auto z-30 pt-4 pb-12 select-none shrink-0 space-y-8 px-4 sm:px-6">
+    <footer className="w-full min-w-0 max-w-[1020px] mx-auto z-30 pt-4 pb-12 select-none shrink-0 space-y-8 px-4 sm:px-6">
       
       {/* ── CLEAN COLOPHON ── */}
       <section id="colophon" className="w-full text-left space-y-6">
@@ -72,7 +72,7 @@ export default function MinimalFooter() {
           <div className="space-y-1">
             <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              <span>06 // Colophon</span>
+              <span>07 // Colophon</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
               Built in Jalandhar.
@@ -133,7 +133,7 @@ export default function MinimalFooter() {
       </div>
 
       {/* ── BOTTOM UTILITY STRIP (ZERO EMOJIS) ── */}
-      <div className="flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] pt-4 border-t border-[#E4E4E7] dark:border-[#27272A]">
         <span>Built by Sajal Malhotra in Jalandhar.</span>
 
         <div className="flex items-center gap-4">

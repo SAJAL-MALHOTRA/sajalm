@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Project } from '@/data/projects';
-import { X, ExternalLink, Code2, ShieldCheck, Cpu, GitBranch, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import { X, Code2, ShieldCheck, CheckCircle2, ArrowUpRight } from 'lucide-react';
 import { useSound } from '@/hooks/useSound';
 import KeycapBadge from '@/components/ui/KeycapBadge';
 import ArchitectureDiffViewer from '@/components/ui/ArchitectureDiffViewer';
@@ -17,13 +17,6 @@ interface ProjectModalProps {
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const [activeTab, setActiveTab] = useState<'overview' | 'architecture' | 'tradeoffs' | 'outcomes'>('overview');
   const { playClick, playHover } = useSound();
-
-  // Reset tab on project open
-  useEffect(() => {
-    if (project) {
-      setActiveTab('overview');
-    }
-  }, [project]);
 
   // ESC key listener to close modal
   useEffect(() => {
@@ -48,6 +41,9 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/60 dark:bg-black/85 backdrop-blur-md overflow-y-auto font-sans"
       >
         <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${project.name} architecture dossier`}
           onClick={(e) => e.stopPropagation()}
           initial={{ opacity: 0, scale: 0.97, y: 8 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -142,7 +138,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {project.whyBuilt && (
                 <div className="space-y-1.5">
-                  <span className="font-mono text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
+                  <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
                     WHY I BUILT THIS:
                   </span>
                   <p className="text-sm text-[#3F3F46] dark:text-[#D4D4D8] leading-relaxed font-sans">
@@ -152,7 +148,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               )}
 
               <div className="space-y-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5">
-                <span className="font-mono text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
+                <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
                   THE CORE PROBLEM:
                 </span>
                 <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
@@ -161,7 +157,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5">
-                <span className="font-mono text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
+                <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
                   TECHNICAL SOLUTION &amp; EXECUTION:
                 </span>
                 <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
@@ -171,14 +167,14 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
 
               {/* Technology Stack Tags */}
               <div className="space-y-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5 font-mono text-xs">
-                <span className="text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
+                <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
                   VERIFIED STACK COMPONENTS:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {project.stack.map((s) => (
                     <span
                       key={s}
-                      className="px-2 py-0.5 rounded-md bg-[#F4F4F6] dark:bg-[#18191F] border border-[#E2E4E8] dark:border-[#27272A] text-[10.5px] text-[#09090B] dark:text-[#EDEDED]"
+                      className="px-2 py-0.5 rounded-md bg-[#F4F4F6] dark:bg-[#18191F] border border-[#E2E4E8] dark:border-[#27272A] text-[11px] text-[#09090B] dark:text-[#EDEDED]"
                     >
                       {s}
                     </span>
@@ -192,7 +188,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {activeTab === 'architecture' && (
             <div className="space-y-4 text-left">
               <div className="space-y-1">
-                <span className="font-mono text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
+                <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
                   SYSTEM ARCHITECTURE DIAGRAM &amp; DATA PIPELINE:
                 </span>
                 <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-sans">
@@ -245,7 +241,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           {activeTab === 'outcomes' && (
             <div className="space-y-3.5 text-left">
               <div className="space-y-1">
-                <span className="font-mono text-[10px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
+                <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
                   MEASURED OUTCOMES &amp; BENCHMARK CONDITIONS:
                 </span>
                 <p className="text-xs text-[#52525B] dark:text-[#A1A1AA] font-sans">

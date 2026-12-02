@@ -58,10 +58,10 @@ export default function KeycapBadge({
 
   const sizeClasses =
     size === 'xs'
-      ? 'px-1 py-0 text-[8.5px] min-w-[14px]'
+      ? 'px-1 py-0.5 text-[11px] min-w-[16px]'
       : size === 'sm'
-      ? 'px-1.5 py-0.5 text-[9.5px] min-w-[18px]'
-      : 'px-1.5 py-0.5 text-[10.5px] min-w-[20px]';
+      ? 'px-1.5 py-0.5 text-[11px] min-w-[20px]'
+      : 'px-1.5 py-0.5 text-[11px] min-w-[22px]';
 
   const pressedClasses = isPressed
     ? 'translate-y-[1.5px] shadow-none bg-neutral-300 dark:bg-neutral-700 text-black dark:text-white border-neutral-400 dark:border-neutral-500'

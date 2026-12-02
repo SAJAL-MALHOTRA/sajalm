@@ -24,8 +24,8 @@ export default function LocalTimeStatus() {
   }, []);
 
   return (
-    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#ECEEF2] dark:bg-[#15161B] border border-[#D1D5DB] dark:border-[#27272A] text-[11px] font-mono text-[#52525B] dark:text-[#A1A1AA] select-none">
-      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] text-[11px] font-mono text-[#52525B] dark:text-[#A1A1AA] select-none">
+      <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
       <span>Jalandhar, IN</span>
       <span className="text-[#A1A1AA] dark:text-[#3F3F46]">·</span>
       <span className="font-semibold text-[#09090B] dark:text-[#EDEDED]">

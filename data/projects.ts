@@ -38,16 +38,16 @@ export const projects: Project[] = [
   {
     id: 'PRJ-01',
     name: 'Pairfect',
-    subtitle: 'Distributed Real-Time Sync & Low-Latency LPU Engine',
+    subtitle: 'Distributed Real-Time Sync, E2E Vault & Low-Latency LPU Engine',
     status: 'ACTIVE',
-    metric: '45ms Median TTFT · 77 Type-Safe RPC Routes',
+    metric: '45ms Median TTFT · v3 Encrypted Envelope',
     tagline: 'NEXT.JS 16 · SUPABASE · REALTIME · GROQ LLAMA 3',
-    description: 'A real-time distributed platform featuring bidirectional WebSocket state synchronization, PostgreSQL Row-Level Security tenant isolation, and sub-50ms Groq LPU inference.',
+    description: 'A private real-time web application for couples featuring bidirectional WebSocket state sync, PostgreSQL Row-Level Security tenant isolation, client-side v3 encrypted invite envelopes, and sub-50ms Groq LPU prompt evaluation.',
     bullets: [
-      'Designed and shipped a full-stack real-time social app (pairfect.site) with live state synchronization and LLM-driven prompt analysis.',
-      'Built a Groq-accelerated Llama 3 inference pipeline delivering sub-50ms evaluation latency for instant conversational scoring and vibe judging.',
-      'Implemented real-time bidirectional communication using Supabase WebSockets with PostgreSQL Row-Level Security (RLS) policies.',
-      'Enforced end-to-end TypeScript schemas across all real-time payloads, shipping with zero TypeScript errors across 77 routes.',
+      'Designed and shipped a full-stack real-time social app (pairfect.site) with separated auth, pairing state, and real-time presence across navigation, dashboard, and profile.',
+      'Implemented v3 encrypted transport envelopes with URL fragment secrets, proof-of-secret join verification, invite regeneration, and client-side encrypted vault backup.',
+      'Built a Groq-accelerated Llama 3 inference pipeline delivering ~45ms median latency alongside bidirectional Supabase WebSockets guarded by PostgreSQL Row-Level Security (RLS).',
+      'Added a fixed mobile bottom navigation bar, iOS Safari auto-zoom guards, and automated Playwright viewport verification over 77 typed routes.',
     ],
     stack: ['Next.js 16', 'React 19', 'Supabase', 'Groq LPU (Llama 3 8B)', 'PostgreSQL RLS', 'WebSockets', 'TypeScript'],
     githubUrl: 'https://github.com/SAJAL-MALHOTRA/Pairfect---Your-lovespace',
@@ -55,29 +55,27 @@ export const projects: Project[] = [
     demo: 'https://pairfect.site',
     liveUrl: 'https://pairfect.site',
     types: ['Real-Time Distributed System', 'LLM Inference Engine', 'Campus Pilot'],
-    abilities: ['Next.js 16', 'Supabase Realtime', 'Groq Llama 3', 'PostgreSQL RLS', 'Bidirectional WebSockets'],
-    whyBuilt: 'Most consumer social apps prioritize superficial public feeds. Pairfect was engineered as an intimate, private shared space for couples to coordinate memories, mutual rituals, and relationship questions with instantaneous AI evaluation.',
-    problem: 'Synchronizing private state across two active mobile/web clients with zero conflict, combined with LLM evaluations that take >1.5s on traditional cloud endpoints, destroys the feeling of a live, co-present conversation.',
-    solution: 'Engineered an ultra-low-latency pipeline combining Groq LPU inference (median 45ms), Supabase WebSockets with PostgreSQL RLS tenant isolation, and strict TypeScript schema validation over 77 production routes.',
-    architectureDiagram: `[Client UI (Next.js 16 + React 19)]
+    abilities: ['Next.js 16', 'Supabase Realtime', 'E2E Transport Envelope', 'PostgreSQL RLS', 'Groq Llama 3'],
+    whyBuilt: 'Most consumer social apps prioritize public algorithmic feeds. Pairfect was built as a private shared sanctuary for two people to share Studio 4-cut photobooth strips, letters, rituals, and prompts with zero cloud bloat.',
+    problem: 'Keeping private state synchronized across two mobile/web sessions without conflict, isolating dyad data cryptographically, and avoiding >1.5s LLM waiting stalls during shared activities.',
+    solution: 'Separated auth, pairing, and live presence state machines atop Supabase RLS + v3 encrypted fragment-secret envelopes, paired with 45ms median Groq LPU inference.',
+    architectureDiagram: `[Client UI (Next.js 16 + React 19 + Encrypted Vault)]
         │
-        ├── (WebSockets State Sync) ──> [Supabase Realtime Engine]
-        │                                        │
-        │                                        └──> [PostgreSQL with Row-Level Security (RLS)]
+        ├── (v3 Fragment Envelope & Presence WS) ──> [Supabase Realtime + PostgreSQL RLS]
         │
-        └── (Streaming Prompts) ──────> [Groq LPU Cloud (Llama-3-8B)]
-                                                 │
-                                                 └──> (Token Stream: 45ms median TTFT)`,
+        └── (Streaming Evaluation Prompts) ────────> [Groq LPU Cloud (Llama-3-8B)]
+                                                               │
+                                                               └──> (45ms median TTFT)`,
     tradeoffs: [
       {
-        decision: 'Groq LPUs over OpenAI GPT-4o-mini',
-        why: 'Sub-100ms conversational scoring latency is crucial for live dialogue co-presence.',
-        alternative: 'Traditional cloud APIs (measured 650ms–1100ms time-to-first-token).',
+        decision: 'Decoupled auth, pairing, and realtime presence state layers',
+        why: 'Prevents transient WebSocket presence drops from invalidating session or pair-binding state across dashboard and profile routes.',
+        alternative: 'Monolithic auth context mixing Supabase channel status directly with session truth.',
       },
       {
-        decision: 'Supabase Realtime with PostgreSQL RLS',
-        why: 'Enforces cryptographic tenant isolation between dyads directly at the database engine level.',
-        alternative: 'Custom Socket.io server with memory-based access tokens.',
+        decision: 'Client fragment-secret join (v3 envelope) + PostgreSQL RLS',
+        why: 'Ensures invite tokens and vault keys stay out of plain server logs while keeping tenant isolation enforced in Postgres.',
+        alternative: 'Server-stored plaintext invite tokens and application-layer room checks.',
       },
     ],
     measuredOutcomes: [
@@ -93,8 +91,61 @@ export const projects: Project[] = [
       },
       {
         metric: 'Schema Reliability',
-        value: 'Zero runtime type errors',
-        condition: 'Strict end-to-end TypeScript validation across 77 production routes',
+        value: 'Zero TypeScript compile errors',
+        condition: 'Strict end-to-end schema checks across 77 routes + Playwright viewport suite',
+      },
+    ],
+  },
+  {
+    id: 'PRJ-09',
+    name: 'JobPilot AI',
+    subtitle: 'Local-First Startup Radar & Application Pipeline Studio',
+    status: 'SHIPPED',
+    metric: 'Local-First Kanban · RFC 4180 Safe Export',
+    tagline: 'REACT 19 · TYPESCRIPT · TAILWIND V4 · THREE.JS · VITE',
+    description: 'An autonomous startup job discovery and tracking workspace with a 3D interactive company swipe deck, 6-stage Kanban board, rule-based ATS resume matcher, and formula-injection-safe CSV export.',
+    bullets: [
+      'Built a gesture-driven 3D company swipe deck (`CompanySwipeDeck.tsx`) with pointer drag physics, rotational tilt, tactile stamps, and keyboard shortcuts.',
+      'Engineered a 6-stage local-first Kanban pipeline tracker (`AutopilotTracker.tsx`) with custom job entry, instant search, and sanitized RFC 4180 CSV export neutralizing formula injection.',
+      'Implemented a fact-preserving rule-based ATS keyword overlap matcher and a live GitHub REST API studio tab pulling public repositories cleanly without fabricated metrics.',
+    ],
+    stack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Three.js', 'Vite', 'GitHub REST API'],
+    githubUrl: 'https://github.com/SAJAL-MALHOTRA/jobpilot',
+    github: 'https://github.com/SAJAL-MALHOTRA/jobpilot',
+    demo: 'https://sajal-malhotra.github.io/jobpilot/',
+    liveUrl: 'https://sajal-malhotra.github.io/jobpilot/',
+    types: ['Productivity Workspace', 'Frontend Architecture'],
+    abilities: ['React 19', 'Three.js UI', 'Local-First State', 'RFC 4180 Export Security', 'Keyboard Navigation'],
+    whyBuilt: 'Spreadsheet job trackers feel lifeless while commercial job boards lock candidate pipeline history behind paywalls or accounts.',
+    problem: 'Early-career engineers juggling high-volume startup applications need fast triage, honest resume gap visibility, and portable CSV exports without vendor lock-in.',
+    solution: 'Built a pure client-side local-first workspace combining interactive keyboard-accessible triage, 6-stage Kanban persistence, rule-based skill gap checks, and formula-escaped CSV exports.',
+    architectureDiagram: `[Local Storage Engine (Runtime Schema Validation)]
+        ├──> [CompanySwipeDeck (Pointer Drag + Keyboard Z/Space)]
+        ├──> [AutopilotTracker (6-Stage Kanban + Live Search)]
+        ├──> [Rule-Based ATS Matcher (Zero-Hallucination Diff)]
+        └──> [RFC 4180 CSV Exporter (Formula Injection Guard)]`,
+    tradeoffs: [
+      {
+        decision: 'Pure client-side local-first persistence over mandatory backend auth',
+        why: 'Zero signup friction, instant page loads on static GitHub Pages, and complete user ownership of application data.',
+        alternative: 'Cloud-only Postgres sync requiring onboarding before trying the tool.',
+      },
+      {
+        decision: 'Rule-based keyword overlap matcher over opaque LLM resume rewriting',
+        why: 'Preserves truthful candidate bullets verbatim while still highlighting missing technical requirements clearly.',
+        alternative: 'Generative bullet rewriting that risks hallucinating candidate metrics.',
+      },
+    ],
+    measuredOutcomes: [
+      {
+        metric: 'Deployment Footprint',
+        value: 'Static GitHub Pages SPA',
+        condition: 'Zero backend runtime dependencies; live at sajal-malhotra.github.io/jobpilot/',
+      },
+      {
+        metric: 'Export Safety',
+        value: 'RFC 4180 + Formula Sanitized',
+        condition: 'Neutralizes leading `=`, `+`, `-`, `@` injection prefixes across all CSV cells',
       },
     ],
   },
@@ -169,10 +220,10 @@ export const projects: Project[] = [
     bullets: [
       'Engineered a precision hybrid RAG pipeline (BM25Okapi + paraphrase-multilingual-MiniLM dense embeddings via Reciprocal Rank Fusion) mapping student programming doubts directly to exact video lecture timestamps.',
       'Conducted an expanded 104-query benchmark across 18 YouTube lecture videos spanning 8 core DSA topics with non-transcript golden query evaluations.',
+      'Scaffolded a Next.js 16 App Router frontend with same-origin API proxy route handlers, a FAANG company interview frequency index, and client-side Python execution via WebAssembly (Pyodide).',
       'Developed sub-chunk sentence seek refinement snapping playback to the exact concept introduction, achieving 30.0% Hit@3 on verified moments with <50ms extractive synthesis latency and zero hallucinated timestamps.',
-      'Integrated client-side Python execution via WebAssembly (Pyodide) and Docker containerization on Render cloud.',
     ],
-    stack: ['FastAPI', 'PyTorch', 'sentence-transformers', 'BM25Okapi', 'Reciprocal Rank Fusion', 'Docker', 'WebAssembly (Pyodide)'],
+    stack: ['Next.js 16', 'FastAPI', 'PyTorch', 'BM25Okapi', 'Reciprocal Rank Fusion', 'WebAssembly (Pyodide)', 'Docker'],
     githubUrl: 'https://github.com/SAJAL-MALHOTRA/dsa-lecture-rag',
     github: 'https://github.com/SAJAL-MALHOTRA/dsa-lecture-rag',
     demo: 'https://striver-dsa-platform.onrender.com',

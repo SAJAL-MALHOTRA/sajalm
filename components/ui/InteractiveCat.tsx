@@ -215,8 +215,8 @@ export default function InteractiveCat({
 
   // Handle Touch/Click on Cat
   const handleTouchCat = useCallback(() => {
-    // 1. Particle effect
-    const chars = ['♪', '♫', '♥', '✨', '🐾'];
+    // 1. Particle effect (clean musical notes only)
+    const chars = ['♪', '♫'];
     const p: FloatingParticle = {
       id: Date.now() + Math.random(),
       char: chars[Math.floor(Math.random() * chars.length)],
@@ -332,7 +332,7 @@ export default function InteractiveCat({
                 {currentLyric.ja}
               </p>
               {currentLyric.romaji && (
-                <p className="mt-0.5 font-mono text-[10px] text-[#172a46]/80 leading-tight">
+                <p className="mt-0.5 font-mono text-[11px] text-[#172a46]/80 leading-tight">
                   {currentLyric.romaji}
                 </p>
               )}
@@ -415,7 +415,7 @@ export default function InteractiveCat({
             </button>
           )
         ) : (
-          <span className="font-mono text-[10px] text-[#A1A1AA] dark:text-[#71717A] opacity-70 group-hover:opacity-100 transition-opacity">
+          <span className="font-mono text-[11px] text-[#A1A1AA] dark:text-[#71717A] opacity-70 group-hover:opacity-100 transition-opacity">
             touch the cat
           </span>
         )}

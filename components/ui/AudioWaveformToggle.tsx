@@ -10,12 +10,10 @@ export default function AudioWaveformToggle() {
   return (
     <button
       onClick={cycleAudioMode}
-      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-all cursor-pointer font-mono text-xs select-none shadow-2xs ${
+      className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border transition-colors cursor-pointer font-mono text-xs select-none shadow-2xs ${
         enabled
-          ? mode === 'topre'
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-600 dark:text-emerald-400'
-            : 'bg-cyan-500/10 border-cyan-500/30 text-cyan-600 dark:text-cyan-400'
-          : 'bg-white hover:bg-[#ECEEF2] dark:bg-[#121316] dark:hover:bg-[#1E1F24] border-[#E2E4E8] dark:border-[#22242B] text-[#71717A] dark:text-[#A1A1AA]'
+          ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-500'
+          : 'bg-white hover:bg-[#F4F4F5] dark:bg-[#111114] dark:hover:bg-[#18181B] border-[#E4E4E7] dark:border-[#27272A] text-[#71717A] dark:text-[#A1A1AA]'
       }`}
       title={
         enabled
@@ -35,9 +33,7 @@ export default function AudioWaveformToggle() {
             key={i}
             className={`w-[2px] rounded-full transition-all duration-200 ${
               enabled
-                ? mode === 'topre'
-                  ? 'bg-emerald-500 animate-pulse'
-                  : 'bg-cyan-500 animate-pulse'
+                ? 'bg-amber-600 dark:bg-amber-500 animate-pulse'
                 : 'bg-neutral-400 dark:bg-neutral-600'
             }`}
             style={{
@@ -48,7 +44,7 @@ export default function AudioWaveformToggle() {
         ))}
       </div>
 
-      <span className="text-[10px] font-bold uppercase tracking-wider">
+      <span className="text-[11px] font-bold uppercase tracking-wider">
         {enabled ? (mode === 'topre' ? 'TOPRE' : 'SYNTH') : 'MUTE'}
       </span>
     </button>

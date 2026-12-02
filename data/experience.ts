@@ -6,70 +6,75 @@ export interface ExperienceItem {
   location: string;
   summary: string;
   highlights: string[];
+  active?: boolean;
+  link?: { label: string; href: string };
 }
 
 export const experiences: ExperienceItem[] = [
   {
-    id: "EXP-01",
-    role: "B.Tech in Information Technology",
-    organization: "NIT Jalandhar",
-    period: "2025 — 2029",
-    location: "Jalandhar, Punjab",
-    summary: "CGPA: 8.13 · Dr. B. R. Ambedkar National Institute of Technology Jalandhar.",
+    id: 'EXP-01',
+    role: 'B.Tech in Information Technology',
+    organization: 'NIT Jalandhar',
+    period: '2025 — 2029',
+    location: 'Jalandhar, Punjab',
+    summary: 'Dr. B. R. Ambedkar National Institute of Technology Jalandhar · 8.13 CGPA.',
+    active: true,
     highlights: [
-      "Relevant Coursework: Data Structures & Algorithms, Object-Oriented Programming, Operating Systems, DBMS, Machine Learning, Computer Networks.",
-      "Core Member, Cybernauts, NIT Jalandhar — organized coding competitions and technical events, engaging students in competitive programming and software development.",
-      "Active participant in Fashion & Modelling Club, NIT Jalandhar (modelling events, workshops, shoots, and stage performances)."
-    ]
+      'Coursework in Data Structures & Algorithms, OOP, Operating Systems, DBMS, Machine Learning, and Computer Networks.',
+      'Compiled and open-sourced nitj-sem3-master-kit: 6 theory volumes and 22 solved previous-year exam papers for IT/CS peers.',
+    ],
+    link: { label: 'nitj-sem3-master-kit', href: 'https://github.com/SAJAL-MALHOTRA/nitj-sem3-master-kit' },
   },
   {
-    id: "EXP-02",
-    role: "Full-Stack Real-Time Engineer",
-    organization: "Pairfect (pairfect.site)",
-    period: "2024",
-    location: "Shipped Production App",
-    summary: "Designed and shipped a full-stack real-time social platform with live state synchronization and LLM-driven prompt analysis.",
+    id: 'EXP-02',
+    role: 'Creator & Full-Stack Engineer',
+    organization: 'Pairfect (pairfect.site)',
+    period: '2026 — Present',
+    location: 'Shipped Web Product',
+    summary: 'Private shared application for couples with WebSocket presence, encrypted transport envelopes, and Groq Llama 3 scoring.',
+    active: true,
     highlights: [
-      "Built Groq-accelerated Llama 3 inference pipeline delivering sub-50ms evaluation latency for instant conversational scoring.",
-      "Implemented real-time bidirectional communication using Supabase WebSockets with PostgreSQL Row-Level Security (RLS) policies.",
-      "Enforced end-to-end TypeScript schemas, shipping with zero TypeScript errors across 77 routes."
-    ]
+      'Separated auth, pairing verification, and real-time presence state atop Supabase Realtime and PostgreSQL Row-Level Security (RLS).',
+      'Built v3 encrypted invite envelopes using URL fragment secrets, proof-of-secret join checks, and client-side encrypted vault backups.',
+      'Reached 200+ pilot users at NIT Jalandhar across 77 typed Next.js routes with Playwright mobile viewport test coverage.',
+    ],
+    link: { label: 'pairfect.site', href: 'https://pairfect.site' },
   },
   {
-    id: "EXP-03",
-    role: "Lead ML Systems Architect",
-    organization: "ThinkFolio Platform",
-    period: "2024 — Present",
-    location: "Open Research & Production",
-    summary: "Engineered dual-branch ML evaluation engine (PyTorch Tabular MLP + gradient-boosted trees) scoring financial reasoning across 8 dimensions.",
+    id: 'EXP-03',
+    role: 'Core Member & Systems Lead',
+    organization: 'Cybernauts, NIT Jalandhar',
+    period: '2025 — Present',
+    location: 'NIT Jalandhar',
+    summary: 'Organizes coding contests and technical arena competitions; built the synchronized broadcast tournament platform.',
     highlights: [
-      "Reached R² = 0.927 predictive accuracy across financial reasoning evaluations.",
-      "Integrated FinBERT sentence embeddings with SHAP explainability under 100ms latency overhead.",
-      "Architected containerized microservice backend with FastAPI, SQLAlchemy, PostgreSQL, and Alembic migrations."
-    ]
+      'Engineered Cybernauts Arena: authoritative server epoch clock sync with a 2.5s jitter buffer across 16 live participant desks.',
+      'Designed 5-tier incident response scoring and auditorium display broadcasting with Web Audio cues.',
+    ],
+    link: { label: 'cybernauts-arena', href: 'https://github.com/SAJAL-MALHOTRA/cybernauts-arena' },
   },
   {
-    id: "EXP-04",
-    role: "Autonomous Multi-Agent Developer",
-    organization: "ScholarAI / ResearchFlow",
-    period: "2024",
-    location: "Agentic Systems",
-    summary: "Architected 5-node stateful LangGraph pipeline (Planner → Researcher → Evidence Collector → Verifier → Writer) automating paper discovery.",
+    id: 'EXP-04',
+    role: 'Applied ML & Open Tooling',
+    organization: 'Independent Projects',
+    period: '2026',
+    location: 'Open Source',
+    summary: 'Shipped JobPilot AI, DSA Lecture RAG (104-query retrieval benchmark), and ThinkFolio alongside competitive ML benchmarks.',
     highlights: [
-      "Implemented vector similarity search over Supabase pgvector with semantic embeddings for technical literature.",
-      "Built asynchronous REST APIs with FastAPI to handle long-running multi-agent reasoning cycles with checkpointing and state recovery."
-    ]
+      'Ranked #16 of 227 ("Best Solution" on leaderboard, 0.211 score) in the National CV Lighting Challenge with CPU-only bagged FastMLP + 128-D luminance fusion.',
+      'Shipped JobPilot AI on GitHub Pages with 3D deck interactions, local-first 6-stage Kanban pipeline, and formula-escaped CSV export.',
+    ],
+    link: { label: 'jobpilot', href: 'https://sajal-malhotra.github.io/jobpilot/' },
   },
   {
-    id: "EXP-05",
-    role: "Content Creator & Model",
-    organization: "Personal Brand & Media",
-    period: "2024 — Present",
-    location: "Digital & Editorial",
-    summary: "Built a personal Instagram presence generating 2.2L+ (220K+) monthly views across fashion, tech, and creative content.",
+    id: 'EXP-05',
+    role: 'Runway Model & Stage Performer',
+    organization: 'Fashion & Modelling Club, NITJ',
+    period: '2025 — Present',
+    location: 'NIT Jalandhar',
+    summary: 'Stage choreography, campus runway shows, and editorial creative direction.',
     highlights: [
-      "Curates sartorial streetwear silhouettes, outerwear layering, and creative editorial storytelling.",
-      "Combines software engineering discipline with fashion modeling and runway performance at NIT Jalandhar."
-    ]
-  }
+      'Participates in NIT Jalandhar FMC runway productions, workshops, and monochrome styling lookbooks.',
+    ],
+  },
 ];

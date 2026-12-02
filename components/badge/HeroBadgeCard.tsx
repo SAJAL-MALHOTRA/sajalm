@@ -82,7 +82,7 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
   };
 
   return (
-    <div className="w-full max-w-[320px] sm:w-[300px] md:w-[330px] shrink-0 self-center md:self-start select-none">
+    <div className="w-full max-w-[310px] sm:w-[300px] md:w-[320px] shrink-0 self-center md:self-start select-none">
       <CardFlip
         axis="y"
         flipped={flipped}

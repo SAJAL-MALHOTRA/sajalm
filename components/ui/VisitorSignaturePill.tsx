@@ -9,6 +9,7 @@ const ACTIVE_USER_KEY = 'sajdex_signed_user';
 export default function VisitorSignaturePill() {
   const { playClick, playHover } = useSound();
   const [signedName, setSignedName] = useState<string | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const checkSignedStatus = () => {
@@ -25,13 +26,19 @@ export default function VisitorSignaturePill() {
       }
     };
 
+    const handleScroll = () => {
+      setIsVisible(window.scrollY > 360);
+    };
+
     checkSignedStatus();
-    // Re-check periodically or on custom storage event
+    handleScroll();
     window.addEventListener('storage', checkSignedStatus);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     const interval = setInterval(checkSignedStatus, 2500);
 
     return () => {
       window.removeEventListener('storage', checkSignedStatus);
+      window.removeEventListener('scroll', handleScroll);
       clearInterval(interval);
     };
   }, []);
@@ -50,7 +57,11 @@ export default function VisitorSignaturePill() {
       href="#guestbook"
       onClick={handleClick}
       onMouseEnter={playHover}
-      className="fixed bottom-5 left-4 sm:left-6 z-40 group flex items-center gap-2 px-3 py-2 rounded-full bg-white/90 hover:bg-white dark:bg-[#111216]/90 dark:hover:bg-[#16171D] border border-[#E2E4E8] dark:border-[#27272A] shadow-md hover:shadow-lg transition-all text-xs font-mono select-none cursor-pointer active:scale-95 backdrop-blur-md"
+      aria-hidden={!isVisible}
+      tabIndex={isVisible ? 0 : -1}
+      className={`fixed bottom-4 left-4 sm:bottom-5 sm:left-6 z-40 group flex items-center gap-2 px-3 py-2 rounded-full bg-white hover:bg-[#F4F4F5] dark:bg-[#111114] dark:hover:bg-[#18181B] border border-[#E4E4E7] dark:border-[#27272A] shadow-md hover:shadow-lg transition-all duration-200 text-xs font-mono select-none cursor-pointer active:scale-95 ${
+        isVisible ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 translate-y-3 pointer-events-none'
+      }`}
       title={signedName ? `You signed as ${signedName}` : 'Sign the visitor dossier log'}
     >
       {signedName ? (

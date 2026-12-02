@@ -20,12 +20,12 @@ export default function ThemeToggle() {
     <button
       onClick={handleToggle}
       onMouseEnter={playHover}
-      className={`flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-2 py-0.5 rounded border text-[10px] font-mono tracking-wider transition-colors cursor-pointer select-none ${
+      className={`flex items-center gap-1 sm:gap-1.5 px-2 py-1 rounded-lg border text-[11px] font-mono tracking-wider transition-colors cursor-pointer select-none ${
         isLight
-          ? 'bg-white hover:bg-[#F4F4F6] text-[#09090B] border-[#D1D5DB] shadow-xs'
-          : 'bg-[#141417] hover:bg-[#1E1E24] text-[#EDEDED] border-[#27272A]'
+          ? 'bg-white hover:bg-[#F4F4F5] text-[#09090B] border-[#E4E4E7] shadow-2xs'
+          : 'bg-[#111114] hover:bg-[#18181B] text-[#EDEDED] border-[#27272A]'
       }`}
-      title={isLight ? 'Switch to Dark Mode (☾)' : 'Switch to Light Mode (☼)'}
+      title={isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
       aria-label="Toggle light/dark theme"
     >
       <AnimatePresence mode="wait" initial={false}>

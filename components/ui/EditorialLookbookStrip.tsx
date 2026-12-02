@@ -133,7 +133,7 @@ export default function EditorialLookbookStrip() {
               </div>
 
               <div className="p-4 space-y-1.5 bg-[#121316] border-t border-white/10 text-white font-sans">
-                <div className="flex items-center justify-between font-mono text-[10px] text-[#A1A1AA]">
+                <div className="flex items-center justify-between font-mono text-[11px] text-[#A1A1AA]">
                   <span>[{activeImage.index}] {activeImage.tag}</span>
                   <span>NIT JALANDHAR FMC</span>
                 </div>
