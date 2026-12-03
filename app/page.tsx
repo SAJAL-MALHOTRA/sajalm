@@ -5,7 +5,6 @@ import NavigationHeader from '@/components/home/NavigationHeader';
 import EditorialHero from '@/components/home/EditorialHero';
 import SocialsAndGithubCalendar from '@/components/home/SocialsAndGithubCalendar';
 import ProjectsSection from '@/components/home/ProjectsSection';
-import ExperienceSection from '@/components/home/ExperienceSection';
 import DualSpectrum from '@/components/home/DualSpectrum';
 import VisitorRegistry from '@/components/home/VisitorRegistry';
 import OpportunitiesSection from '@/components/home/OpportunitiesSection';
@@ -24,7 +23,7 @@ import { projects } from '@/data/projects';
 import { useSound } from '@/hooks/useSound';
 import { X, ArrowUp } from 'lucide-react';
 
-export type ViewType = 'overview' | 'hero' | 'home' | 'work' | 'about' | 'skills' | 'experience' | 'contact' | 'resume' | 'terminal';
+export type ViewType = 'overview' | 'hero' | 'home' | 'work' | 'about' | 'skills' | 'contact' | 'resume' | 'terminal';
 
 export default function Home() {
   const [modalProjectId, setModalProjectId] = useState<string | null>(null);
@@ -146,16 +145,13 @@ export default function Home() {
           }}
         />
 
-        {/* 03 // BACKGROUND & EXPERIENCE TIMELINE (ORIGIN UI ADAPTATION) */}
-        <ExperienceSection />
-
-        {/* 04 // THE DUAL SPECTRUM: Technical Arsenal + Creative Orbit */}
+        {/* 03 // STACK & DISCIPLINES */}
         <DualSpectrum />
 
-        {/* 05 // VISITOR REGISTRY & GUESTBOOK */}
+        {/* 04 // VISITOR REGISTRY & GUESTBOOK */}
         <VisitorRegistry />
 
-        {/* 06 // OPPORTUNITIES & DISPATCH */}
+        {/* 05 // CONTACT & OPPORTUNITIES */}
         <OpportunitiesSection />
 
       </main>

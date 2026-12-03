@@ -61,7 +61,7 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
       `EMAIL;TYPE=INTERNET,PREF:${profile.email}`,
       `TEL;TYPE=CELL:${cleanPhone}`,
       'URL:https://sajal-malhotra.github.io/sajalm/',
-      'NOTE:B.Tech Information Technology, NIT Jalandhar Class of 2029',
+      'NOTE:B.Tech Information Technology, NIT Jalandhar',
       'END:VCARD',
     ].join('\r\n');
 
@@ -96,14 +96,14 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
             <div className="w-full flex items-center justify-between px-1 pb-2">
               <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-                <span>NITJ &apos;29</span>
+                <span>Portfolio</span>
               </div>
               <button
                 type="button"
                 data-no-flip
                 onClick={toggleFlip}
                 className="flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-mono text-[#52525B] hover:text-[#09090B] dark:text-[#A1A1AA] dark:hover:text-white bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 transition-colors cursor-pointer"
-                title="Flip to view contact dossier"
+                title="Flip to view contact info"
               >
                 <span>FLIP</span>
                 <RotateCw size={10} />
@@ -152,7 +152,7 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
                 </span>
               </div>
               <span className="text-[11px] font-mono text-amber-600 dark:text-amber-500 font-medium">
-                B.Tech IT
+                SWE · ML
               </span>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
             <div className="w-full flex items-center justify-between px-1 pb-2 border-b border-[#E4E4E7] dark:border-[#27272A]">
               <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#09090B] dark:text-white tracking-wide">
                 <ShieldCheck size={12} className="text-amber-600 dark:text-amber-500" />
-                <span>OPERATOR DOSSIER</span>
+                <span>CONTACT CARD</span>
               </div>
               <button
                 type="button"
@@ -181,13 +181,13 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
             <div className="space-y-3 py-2 px-1 text-xs">
               <div>
                 <span className="text-[11px] uppercase tracking-wider text-[#71717A] block">
-                  Identity &amp; Institution
+                  Developer
                 </span>
                 <p className="font-sans font-semibold text-sm text-[#09090B] dark:text-white leading-snug mt-0.5">
                   Sajal Malhotra
                 </p>
                 <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                  NIT Jalandhar · IT &apos;29
+                  Full-Stack &amp; Applied ML
                 </p>
               </div>
 
@@ -228,10 +228,10 @@ export default function HeroBadgeCard({ onOpenPhotoZoom }: HeroBadgeCardProps) {
             {/* Action Bar */}
             <div className="pt-2 px-1 border-t border-[#E4E4E7] dark:border-[#27272A] space-y-2">
               <div className="flex items-center justify-between text-[11px] text-[#71717A]">
-                <span>ID: NITJ-SM-2029</span>
+                <span>@SAJAL-MALHOTRA</span>
                 <span className="flex items-center gap-1 text-amber-600 dark:text-amber-500 font-medium">
                   <CheckCircle2 size={11} />
-                  <span>Verified</span>
+                  <span>Open</span>
                 </span>
               </div>
 

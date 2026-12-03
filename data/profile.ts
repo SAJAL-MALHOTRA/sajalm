@@ -19,9 +19,9 @@ export const profile = {
   quote: "Distributed systems, low-latency protocols, and applied machine learning.",
   tagline: "Software engineer specializing in distributed systems, low-latency protocols, and applied machine learning. Building evaluated inference pipelines and real-time infrastructure at NIT Jalandhar.",
   description:
-    "Information Technology undergraduate at NIT Jalandhar (CGPA 8.13) specializing in low-latency distributed systems, retrieval-augmented generation pipelines, and applied machine learning. Core Member at Cybernauts NITJ.",
+    "Undergraduate building real-time web applications, retrieval pipelines, and applied machine learning tools. Core Member at Cybernauts.",
   transcript:
-    "Sajal Malhotra is an Information Technology undergraduate at NIT Jalandhar with an 8.13 CGPA. He specializes in low-latency distributed systems, hybrid retrieval pipelines, and applied machine learning. Creator of DSA Lecture RAG with a 104-query benchmark, Cybernauts Arena for 16-team simultaneous esports tournaments with authoritative master clocks, Pairfect with 200+ registered pilot users and sub-50ms median Groq LPU inference over 77 RPC routes, and ranked #16 of 227 (National Top 7%, Score 0.211) in the Computer Vision Lighting Challenge with Best Solution recognition. He is a Core Member of Cybernauts and walks runway for the NIT Jalandhar Fashion & Modelling Club.",
+    "Sajal Malhotra builds real-time web applications, hybrid retrieval pipelines, and applied machine learning systems. Projects include DSA Lecture RAG, Cybernauts Arena, JobPilot AI, and Pairfect.",
 
   // Aspects of Personality requested by Sajal (Tech prioritized, clean & emoji-free)
   personality: [
@@ -69,9 +69,9 @@ export const profile = {
     {
       id: "modelling",
       code: "06",
-      title: "Runway & Stage Choreography",
-      subtitle: "NIT Jalandhar Fashion & Modelling Club",
-      detail: "Active runway and stage model for the NIT Jalandhar Fashion & Modelling Club with 220,000+ monthly impressions across creative channels.",
+      title: "Runway & Stage",
+      subtitle: "Fashion & Modelling Club",
+      detail: "Participates in campus fashion shows and lookbook photography with the Fashion & Modelling Club.",
       badge: "RUNWAY & STAGE",
     },
   ],
@@ -87,41 +87,33 @@ export const profile = {
 
   achievements: [
     {
-      title: "Shipped Pairfect (Campus Pilot)",
-      stat: "200+ PILOT USERS",
-      metricNumber: "200+",
-      detail: "Designed and deployed relationship platform (pairfect.site) with 200+ registered student users, median ~45ms Groq Llama 3 API inference, Supabase real-time sync, and zero TypeScript bugs over 77 production routes.",
-      category: "Product & Growth",
+      title: "Shipped Pairfect",
+      stat: "45MS TTFT",
+      metricNumber: "45ms",
+      detail: "Designed and deployed relationship platform (pairfect.site) with median ~45ms Groq Llama 3 API inference, Supabase real-time sync, and strict TypeScript over 77 production routes.",
+      category: "Full-Stack Systems",
       highlight: true,
     },
     {
       title: "National Computer Vision Challenge",
       stat: "TOP 7%",
       metricNumber: "16/227",
-      detail: "Ranked #16 of 227 (National Top 7%) on “Lighting Level” illumination prediction from camera images with a score of 0.211. Earned 'Best Solution' recognition on leaderboard with 128-D luminance descriptors and 10-fold bagged FastMLP on CPU.",
+      detail: "Ranked #16 of 227 (National Top 7%) on “Lighting Level” illumination prediction from camera images with a score of 0.211 using 128-D luminance descriptors and 10-fold bagged FastMLP on CPU.",
       category: "Machine Learning",
       highlight: true,
     },
     {
-      title: "Content Creator & Model",
-      stat: "220K+ VIEWS",
-      metricNumber: "220K+",
-      detail: "Built personal creative presence generating 2.2L+ (220,000+) monthly views across fashion, runway modeling, and digital creative direction.",
-      category: "Creative & Media",
-      highlight: true,
-    },
-    {
-      title: "Cybernauts Arena Tournament Platform",
+      title: "Cybernauts Arena Platform",
       stat: "16-TEAM SYNC",
       metricNumber: "2.5s BUFFER",
-      detail: "Core Member at Cybernauts NITJ. Architected the broadcast tournament platform orchestrating 16 simultaneous physical table duels with authoritative epoch master clocks and 2.5s network jitter buffer.",
+      detail: "Core Member at Cybernauts. Built the live tournament sync platform orchestrating 16 simultaneous table duels with authoritative epoch clocks and a 2.5s network jitter buffer.",
       category: "Distributed Systems",
       highlight: true,
     },
     {
-      title: "Academic Excellence — B.Tech IT",
-      stat: "CGPA 8.13",
-      metricNumber: "8.13",
+      title: "NIT Jalandhar",
+      stat: "B.TECH IT",
+      metricNumber: "2029",
       detail: "Dr. B. R. Ambedkar National Institute of Technology Jalandhar (2025–2029). Core coursework in Data Structures, Machine Learning, OS, DBMS, and Networks.",
       category: "Academics",
     },

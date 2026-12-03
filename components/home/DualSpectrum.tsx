@@ -56,7 +56,7 @@ export default function DualSpectrum() {
       index: '05',
       title: 'Core Computer Science Foundations',
       icon: <Terminal size={13} className="text-[#71717A] dark:text-[#A1A1AA]" />,
-      detail: 'Theoretical computer science, algorithmic complexity, operating system concurrency, and database internals at NIT Jalandhar.',
+      detail: 'Theoretical computer science, algorithmic complexity, operating system concurrency, and database internals.',
       skills: ['Data Structures & Algorithms', 'Operating Systems', 'DBMS Internals', 'Computer Networks', 'OOP Design'],
     },
   ];
@@ -64,34 +64,34 @@ export default function DualSpectrum() {
   const creativeDimensions = [
     {
       index: '01',
-      title: 'Runway & Stage Architecture',
-      subtitle: 'NIT Jalandhar Fashion & Modelling Club',
+      title: 'Runway & Stage',
+      subtitle: 'Campus Fashion & Modelling Club',
       icon: <Camera size={13} className="text-[#71717A] dark:text-[#A1A1AA]" />,
-      detail: 'Active runway model for NIT Jalandhar FMC. Spatial choreography, stage lighting composure, and high-impact live presentations.',
-      tags: ['NITJ FMC', 'Runway', 'Editorial Shoots', '@malhotra.sajal'],
+      detail: 'Walks campus fashion shows and lookbook shoots with FMC alongside styling and photography.',
+      tags: ['FMC', 'Runway', 'Lookbooks', '@malhotra.sajal'],
     },
     {
       index: '02',
-      title: 'Architectural Style & Silhouettes',
-      subtitle: 'Proportion, drape, and monochrome palettes',
+      title: 'Style & Tailoring',
+      subtitle: 'Monochrome fits & outerwear',
       icon: <Layers size={13} className="text-[#71717A] dark:text-[#A1A1AA]" />,
-      detail: 'Disciplined focus on tailoring geometry, texture contrast, and structural silhouettes. Applying the exact same rigor of proportion to garments as to layout systems.',
-      tags: ['Monochrome', 'Structured Tailoring', 'Geometry', 'Proportion'],
+      detail: 'Experimenting with structured outerwear, wool tailoring, and muted monochrome palettes.',
+      tags: ['Monochrome', 'Tailoring', 'Outerwear'],
     },
     {
       index: '03',
-      title: 'Mindfulness & Cognitive Recovery',
-      subtitle: 'Deliberate detachment and focused stillness',
+      title: 'Meditation & Focus',
+      subtitle: 'Daily quiet practice',
       icon: <Compass size={13} className="text-[#71717A] dark:text-[#A1A1AA]" />,
-      detail: 'Disciplined daily meditation and digital detachment routines. Sustaining mental clarity, zero cognitive thrashing, and high-focus engineering sprints.',
-      tags: ['Meditation', 'Focus', 'Discipline', 'Stillness'],
+      detail: 'Keeping a daily meditation habit to stay steady, unhurried, and clear-headed while building.',
+      tags: ['Meditation', 'Focus', 'Habit'],
     },
     {
       index: '04',
-      title: 'Acoustic Focus Environments',
-      subtitle: 'Audio landscapes for deep architecture cycles',
+      title: 'Music Rotation',
+      subtitle: 'On repeat while coding',
       icon: <Disc3 size={13} className="text-[#71717A] dark:text-[#A1A1AA]" />,
-      detail: 'Atmospheric sound design on repeat during late-night systems engineering. Ambient electronic textures, precision synth lines, and modern production.',
+      detail: 'Soundtracks and albums kept on repeat during long build sessions and late-night debugging.',
       tags: ['Frank Ocean', 'Aphex Twin', 'Travis Scott', 'Dijon'],
     },
   ];
@@ -104,7 +104,7 @@ export default function DualSpectrum() {
         <div className="space-y-1">
           <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span>04 // Stack &amp; Disciplines</span>
+            <span>03 // Stack &amp; Disciplines</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
             Engineering &amp; Creative Work.
@@ -200,14 +200,14 @@ export default function DualSpectrum() {
         <div className="space-y-4">
           <div className="p-5 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] space-y-2 select-none">
             <div className="flex items-center justify-between font-mono text-xs tracking-wider uppercase text-[#71717A] dark:text-[#A1A1AA]">
-              <span>NIT Jalandhar Fashion &amp; Modelling Club</span>
+              <span>Fashion &amp; Modelling Club</span>
               <span className="text-amber-600 dark:text-amber-500">FMC</span>
             </div>
             <h3 className="text-base sm:text-lg font-semibold font-sans tracking-tight text-[#09090B] dark:text-[#FAFAFA]">
-              Runway, silhouette styling, and disciplined daily craft.
+              Runway, silhouette styling, and visual craft.
             </h3>
             <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans max-w-2xl">
-              Active runway model for the NIT Jalandhar Fashion &amp; Modelling Club alongside structured styling, daily meditation, and minimalist visual work.
+              Runway shows and lookbook projects with the campus Fashion &amp; Modelling Club alongside monochrome styling.
             </p>
           </div>
 

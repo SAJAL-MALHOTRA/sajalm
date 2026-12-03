@@ -42,11 +42,11 @@ function FlagshipPairfectCard({
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-2 text-xs font-mono text-amber-600 dark:text-amber-500 font-medium uppercase tracking-wider">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              <span>01 · Flagship Production App</span>
+              <span>01 · Featured App</span>
             </span>
 
             <span className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
-              200+ Pilot Users
+              pairfect.site
             </span>
           </div>
 

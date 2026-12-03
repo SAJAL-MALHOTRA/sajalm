@@ -16,7 +16,6 @@ interface NavigationHeaderProps {
 
 const NAV_ITEMS = [
   { id: 'projects', label: 'Work' },
-  { id: 'experience', label: 'Background' },
   { id: 'skills', label: 'Stack' },
   { id: 'guestbook', label: 'Guestbook' },
   { id: 'contact', label: 'Contact' },
@@ -29,7 +28,7 @@ export default function NavigationHeader({ onOpenTerminal, onOpenCommandPalette 
   const shouldReduceMotion = useReducedMotion();
 
   useEffect(() => {
-    const sectionIds = ['intro', 'projects', 'experience', 'skills', 'guestbook', 'contact'];
+    const sectionIds = ['intro', 'projects', 'skills', 'guestbook', 'contact'];
 
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
       return;

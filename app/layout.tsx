@@ -3,9 +3,9 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
 
 export const metadata: Metadata = {
-  title: "Sajal Malhotra — Software Engineering & Systems",
+  title: "Sajal Malhotra — Software & ML",
   description:
-    "Portfolio of Sajal Malhotra. Software engineering, applied machine learning, and creative direction.",
+    "Portfolio of Sajal Malhotra. Full-stack web applications and applied machine learning.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

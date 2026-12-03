@@ -25,7 +25,7 @@ export default function OpportunitiesSection() {
         <div className="space-y-1">
           <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-            <span>06 // Contact</span>
+            <span>05 // Contact</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
             Let&apos;s build together.

@@ -72,7 +72,7 @@ export default function MinimalFooter() {
           <div className="space-y-1">
             <div className="text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-medium flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
-              <span>07 // Colophon</span>
+              <span>06 // Colophon</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-bold font-sans text-[#09090B] dark:text-[#FAFAFA] tracking-tight">
               Built in Jalandhar.
@@ -93,7 +93,7 @@ export default function MinimalFooter() {
               Dr. B. R. Ambedkar NIT Jalandhar
             </h3>
             <p className="text-xs sm:text-sm text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans">
-              B.Tech in Information Technology (2025–2029) · 8.13 CGPA. Coursework in Data Structures, Algorithms, Operating Systems, DBMS, and Machine Learning.
+              B.Tech in Information Technology (2025–2029). Coursework in Data Structures, Algorithms, Operating Systems, DBMS, and Machine Learning.
             </p>
           </SpotlightCard>
 

@@ -85,11 +85,6 @@ export const projects: Project[] = [
         condition: 'Measured on Groq LPU endpoint running Llama-3-8B-8192 with 128 max tokens',
       },
       {
-        metric: 'Campus Pilot Adoption',
-        value: '200+ registered student users',
-        condition: 'Active student pilot deployment at NIT Jalandhar',
-      },
-      {
         metric: 'Schema Reliability',
         value: 'Zero TypeScript compile errors',
         condition: 'Strict end-to-end schema checks across 77 routes + Playwright viewport suite',

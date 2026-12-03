@@ -27,7 +27,7 @@ export default function EditorialHero({
           {/* Single Status Indicator */}
           <div className="flex items-center gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
             <span className="w-2 h-2 rounded-full bg-amber-500 shrink-0" />
-            <span>NIT Jalandhar IT &apos;29 · Open to Winter &apos;26 &amp; Summer &apos;27 internships</span>
+            <span>Open to Winter &apos;26 &amp; Summer &apos;27 SWE / ML internships</span>
           </div>
 
           {/* Headline & Outcomes-First Subhead */}
@@ -53,9 +53,9 @@ export default function EditorialHero({
 
           {/* Specific, Grounded Bio Backed by Shipped GitHub Work */}
           <p className="text-sm sm:text-base text-[#52525B] dark:text-[#A1A1AA] leading-relaxed font-sans max-w-xl">
-            B.Tech Information Technology at NIT Jalandhar (8.13 CGPA). Engineered{' '}
-            <span className="font-medium text-[#09090B] dark:text-white">Pairfect</span> (real-time WebSocket presence, encrypted transport envelopes, and Groq LPU scoring),{' '}
-            <span className="font-medium text-[#09090B] dark:text-white">JobPilot AI</span> (local-first application workspace),{' '}
+            Undergrad at NIT Jalandhar shipping real-time web applications and applied machine learning tools — including{' '}
+            <span className="font-medium text-[#09090B] dark:text-white">Pairfect</span>,{' '}
+            <span className="font-medium text-[#09090B] dark:text-white">JobPilot AI</span>,{' '}
             <span className="font-medium text-[#09090B] dark:text-white">DSA Lecture RAG</span>, and{' '}
             <span className="font-medium text-[#09090B] dark:text-white">Cybernauts Arena</span>.
           </p>
