@@ -27,7 +27,12 @@ export default function VisitorSignaturePill() {
     };
 
     const handleScroll = () => {
-      setIsVisible(window.scrollY > 360);
+      const pastHero = window.scrollY > 360;
+      const guestbookEl = document.getElementById('guestbook');
+      const guestbookReached = guestbookEl
+        ? guestbookEl.getBoundingClientRect().top <= window.innerHeight * 0.85
+        : false;
+      setIsVisible(pastHero && !guestbookReached);
     };
 
     checkSignedStatus();

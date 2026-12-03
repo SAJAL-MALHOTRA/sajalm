@@ -172,10 +172,11 @@ export default function Home() {
         <a
           href="#intro"
           onClick={playClick}
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          aria-label="Scroll to top"
+          className="fixed bottom-4 right-3 sm:bottom-6 sm:right-6 z-40 p-2.5 sm:p-3 rounded-full bg-[#09090B] text-white dark:bg-white dark:text-[#09090B] border border-[#E4E4E7] dark:border-[#27272A] shadow-md hover:scale-105 active:scale-95 transition-all cursor-pointer"
           title="Scroll to Top"
         >
-          <ArrowUp size={16} />
+          <ArrowUp size={15} />
         </a>
       )}
 

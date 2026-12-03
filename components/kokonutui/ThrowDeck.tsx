@@ -75,7 +75,7 @@ export function ThrowDeck({ cards, onOpenZoom }: ThrowDeckProps) {
             }
           }}
           aria-label="Interactive lookbook deck. Drag card or use Left and Right arrow keys."
-          className="relative w-full max-w-[260px] aspect-[4/5] select-none focus:outline-none"
+          className="relative w-full max-w-[230px] sm:max-w-[260px] aspect-[4/5] touch-pan-y select-none focus:outline-none"
         >
           <AnimatePresence initial={false} mode="popLayout">
             {cards.map((card, i) => {

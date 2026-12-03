@@ -51,11 +51,16 @@ export function Lens({
 
   const maskImage = useMotionTemplate`radial-gradient(circle ${lensSize / 2}px at ${mousePosition.x}px ${mousePosition.y}px, black 98%, transparent 100%)`;
 
+  const canUseHoverLens = () =>
+    !shouldReduceMotion &&
+    typeof window !== 'undefined' &&
+    window.matchMedia('(pointer: fine)').matches;
+
   return (
     <div
       className={`relative z-10 overflow-hidden ${className}`}
       onMouseEnter={() => {
-        if (!shouldReduceMotion) setIsHovering(true);
+        if (canUseHoverLens()) setIsHovering(true);
       }}
       onMouseLeave={() => setIsHovering(false)}
       onMouseMove={handleMouseMove}
