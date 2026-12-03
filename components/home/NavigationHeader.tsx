@@ -22,8 +22,9 @@ const NAV_ITEMS = [
 ];
 
 export default function NavigationHeader({ onOpenTerminal, onOpenCommandPalette }: NavigationHeaderProps) {
-  const { playClick } = useSound();
+  const { playClick, playHover } = useSound();
   const [activeSection, setActiveSection] = useState('intro');
+  const [hoveredNav, setHoveredNav] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -81,22 +82,46 @@ export default function NavigationHeader({ onOpenTerminal, onOpenCommandPalette 
           Sajal Malhotra
         </a>
 
-        {/* Desktop Center Anchors (>= lg to avoid tablet header crowding) */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1 text-xs font-sans text-[#71717A] dark:text-[#A1A1AA] font-medium">
-          {NAV_ITEMS.map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              onClick={playClick}
-              className={`px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
-                activeSection === item.id
-                  ? 'text-[#09090B] dark:text-white font-semibold bg-black/5 dark:bg-white/10'
-                  : 'hover:text-[#09090B] dark:hover:text-white'
-              }`}
-            >
-              {item.label}
-            </a>
-          ))}
+        {/* Desktop Center Anchors with Sliding Pill Background (>= lg) */}
+        <nav
+          aria-label="Primary navigation"
+          onMouseLeave={() => setHoveredNav(null)}
+          className="hidden lg:flex items-center gap-1 text-xs font-sans text-[#71717A] dark:text-[#A1A1AA] font-medium"
+        >
+          {NAV_ITEMS.map((item) => {
+            const isHighlighted = (hoveredNav ?? activeSection) === item.id;
+            const isActive = activeSection === item.id;
+
+            return (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={playClick}
+                onMouseEnter={() => {
+                  playHover();
+                  setHoveredNav(item.id);
+                }}
+                className={`relative px-3 py-1.5 rounded-md transition-colors cursor-pointer ${
+                  isActive
+                    ? 'text-[#09090B] dark:text-white font-semibold'
+                    : 'hover:text-[#09090B] dark:hover:text-white'
+                }`}
+              >
+                {isHighlighted && (
+                  <motion.span
+                    layoutId="navActivePill"
+                    transition={
+                      shouldReduceMotion
+                        ? { duration: 0 }
+                        : { type: 'spring', stiffness: 420, damping: 32 }
+                    }
+                    className="absolute inset-0 rounded-md bg-black/5 dark:bg-white/10 -z-0"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </a>
+            );
+          })}
         </nav>
 
         {/* Right Utility Controls (Strictly compact below lg so mobile fits comfortably in 360px+) */}

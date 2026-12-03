@@ -103,7 +103,7 @@ export default function OpportunitiesSection() {
 
             <div className="pt-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] flex items-center justify-between">
               <span>Jalandhar, Punjab</span>
-              <span>NIT Jalandhar &apos;29</span>
+              <span>IST (UTC+5:30)</span>
             </div>
           </div>
         </SpotlightCard>

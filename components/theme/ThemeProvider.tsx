@@ -1,13 +1,19 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { flushSync } from 'react-dom';
 
 export type Theme = 'light' | 'dark';
 
+export interface ThemeOrigin {
+  x: number;
+  y: number;
+}
+
 interface ThemeContextType {
   theme: Theme;
-  toggleTheme: () => void;
-  setTheme: (t: Theme) => void;
+  toggleTheme: (origin?: ThemeOrigin) => void;
+  setTheme: (t: Theme, origin?: ThemeOrigin) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType>({
@@ -16,47 +22,98 @@ const ThemeContext = createContext<ThemeContextType>({
   setTheme: () => {},
 });
 
+interface ViewTransitionLike {
+  ready?: Promise<void>;
+}
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<Theme>('light');
 
   useEffect(() => {
-    // Check saved theme; default is LIGHT if not set
-    const saved = (localStorage.getItem('sajalm-theme') || localStorage.getItem('sajdex-theme')) as Theme | null;
-    if (saved === 'dark') {
-      setThemeState('dark');
-      document.documentElement.classList.add('dark');
-    } else {
-      setThemeState('light');
-      document.documentElement.classList.remove('dark');
-    }
+    const id = requestAnimationFrame(() => {
+      const saved = (localStorage.getItem('sajalm-theme') || localStorage.getItem('sajdex-theme')) as Theme | null;
+      if (saved === 'dark') {
+        setThemeState('dark');
+        document.documentElement.classList.add('dark');
+      } else {
+        setThemeState('light');
+        document.documentElement.classList.remove('dark');
+      }
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
-  const applyThemeClasses = (newTheme: Theme) => {
+  const applyThemeClasses = useCallback((newTheme: Theme) => {
     if (newTheme === 'dark') {
       document.documentElement.classList.add('dark');
     } else {
       document.documentElement.classList.remove('dark');
     }
-  };
+  }, []);
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
-    localStorage.setItem('sajalm-theme', newTheme);
+  const setTheme = useCallback(
+    (newTheme: Theme, origin?: ThemeOrigin) => {
+      localStorage.setItem('sajalm-theme', newTheme);
 
-    // Support native View Transitions API if available (Chrome 111+, Edge, Safari 18+)
-    if (typeof document !== 'undefined' && 'startViewTransition' in document) {
-      (document as any).startViewTransition(() => {
+      const prefersReducedMotion =
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const docWithTransition =
+        typeof document !== 'undefined'
+          ? (document as Document & {
+              startViewTransition?: (cb: () => void) => ViewTransitionLike;
+            })
+          : null;
+
+      if (!docWithTransition?.startViewTransition || prefersReducedMotion) {
+        setThemeState(newTheme);
         applyThemeClasses(newTheme);
-      });
-    } else {
-      applyThemeClasses(newTheme);
-    }
-  };
+        return;
+      }
 
-  const toggleTheme = () => {
-    const next = theme === 'light' ? 'dark' : 'light';
-    setTheme(next);
-  };
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const x = origin?.x ?? vw / 2;
+      const y = origin?.y ?? vh / 2;
+      const maxRadius = Math.hypot(Math.max(x, vw - x), Math.max(y, vh - y));
+
+      const transition = docWithTransition.startViewTransition(() => {
+        flushSync(() => {
+          setThemeState(newTheme);
+          applyThemeClasses(newTheme);
+        });
+      });
+
+      transition.ready
+        ?.then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${maxRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 420,
+              easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+              fill: 'forwards',
+              pseudoElement: '::view-transition-new(root)',
+            }
+          );
+        })
+        .catch(() => {});
+    },
+    [applyThemeClasses]
+  );
+
+  const toggleTheme = useCallback(
+    (origin?: ThemeOrigin) => {
+      const next = theme === 'light' ? 'dark' : 'light';
+      setTheme(next, origin);
+    },
+    [theme, setTheme]
+  );
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>

@@ -8,6 +8,7 @@ import { useSound } from '@/hooks/useSound';
 import KeycapBadge from '@/components/ui/KeycapBadge';
 import ArchitectureDiffViewer from '@/components/ui/ArchitectureDiffViewer';
 import ProjectVisualArtifact from '@/components/projects/ProjectVisualArtifact';
+import { TransitionPanel } from '@/components/motion/TransitionPanel';
 
 interface ProjectModalProps {
   project: Project | null;
@@ -124,10 +125,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
             })}
           </div>
 
-          {/* ── TAB 1: OVERVIEW & WHY BUILT ── */}
-          {activeTab === 'overview' && (
+          {/* ── ANIMATED CASE STUDY TAB PANELS ── */}
+          <TransitionPanel
+            activeIndex={['overview', 'architecture', 'tradeoffs', 'outcomes'].indexOf(activeTab)}
+          >
+            {/* Tab 1: Overview & Why Built */}
             <div className="space-y-4 text-left">
-              {/* Visual App Artifact / Screenshot */}
               <div className="w-full">
                 <ProjectVisualArtifact
                   id={project.id}
@@ -165,7 +168,6 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </p>
               </div>
 
-              {/* Technology Stack Tags */}
               <div className="space-y-1.5 pt-2 border-t border-[#ECEEF2] dark:border-white/5 font-mono text-xs">
                 <span className="text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase font-bold block">
                   VERIFIED STACK COMPONENTS:
@@ -182,10 +184,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               </div>
             </div>
-          )}
 
-          {/* ── TAB 2: SYSTEM ARCHITECTURE DIAGRAM ── */}
-          {activeTab === 'architecture' && (
+            {/* Tab 2: System Architecture Diagram */}
             <div className="space-y-4 text-left">
               <div className="space-y-1">
                 <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
@@ -221,10 +221,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               )}
             </div>
-          )}
 
-          {/* ── TAB 3: TRADEOFFS & ENGINEERING CHALLENGES (KOKONUT UI ARCHITECTURE DIFF REVIEW) ── */}
-          {activeTab === 'tradeoffs' && (
+            {/* Tab 3: Tradeoffs & Engineering Challenges */}
             <div className="space-y-3.5 text-left">
               {project.tradeoffs && project.tradeoffs.length > 0 ? (
                 <ArchitectureDiffViewer
@@ -235,10 +233,8 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 <p className="text-xs text-[#71717A]">No tradeoffs logged.</p>
               )}
             </div>
-          )}
 
-          {/* ── TAB 4: VERIFIED OUTCOMES & MEASURED BENCHMARKS ── */}
-          {activeTab === 'outcomes' && (
+            {/* Tab 4: Verified Outcomes & Benchmarks */}
             <div className="space-y-3.5 text-left">
               <div className="space-y-1">
                 <span className="font-mono text-[11px] text-[#71717A] dark:text-[#A1A1AA] uppercase tracking-wider font-bold">
@@ -286,7 +282,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
                 </div>
               )}
             </div>
-          )}
+          </TransitionPanel>
 
           {/* ── ACTION CTAS BAR ── */}
           <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-[#E2E4E8] dark:border-[#22242B] font-mono text-xs">

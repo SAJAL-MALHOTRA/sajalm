@@ -7,6 +7,9 @@ import { useSound } from '@/hooks/useSound';
 import { ArrowUpRight } from 'lucide-react';
 import MagneticButton from '@/components/ui/MagneticButton';
 import LocalTimeStatus from '@/components/ui/LocalTimeStatus';
+import { SlidingNumber } from '@/components/motion/SlidingNumber';
+import { ScrambleHover } from '@/components/fancy/ScrambleHover';
+import { InkUnderline } from '@/components/fancy/InkUnderline';
 
 // Official GitHub green color tokens for the contribution calendar
 const LIGHT_COLORS: Record<number, string> = {
@@ -96,6 +99,11 @@ export default function SocialsAndGithubCalendar() {
 
   const contributions = data.contributions;
 
+  const activeDaysCount = useMemo(
+    () => contributions.filter((c) => c.count > 0).length,
+    [contributions]
+  );
+
   const monthLabels = useMemo(() => {
     const labels: { label: string; x: number }[] = [];
     let lastMonth = -1;
@@ -180,7 +188,7 @@ export default function SocialsAndGithubCalendar() {
   };
 
   return (
-    <section className="w-full min-w-0 max-w-[1020px] mx-auto py-6 select-none space-y-5">
+    <section id="activity" className="w-full min-w-0 max-w-[1020px] mx-auto py-6 select-none space-y-5">
       
       {/* ── THIN ARCHITECTURAL DIVIDER ── */}
       <div className="w-full border-t border-[#E2E4E8] dark:border-[#22242B]" />
@@ -260,12 +268,15 @@ export default function SocialsAndGithubCalendar() {
 
       {/* ── GITHUB ACTIVITY FULL-WIDTH CARD (ZERO LAYOUT SHIFT, ZERO FLICKER) ── */}
       <div className="w-full min-w-0 p-5 sm:p-6 rounded-2xl bg-white dark:bg-[#111114] border border-[#E4E4E7] dark:border-[#27272A] flex flex-col justify-between gap-4 shadow-2xs overflow-hidden">
-        <div className="flex items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#71717A] dark:text-[#A1A1AA]">
           <span className="font-semibold text-[#09090B] dark:text-[#FAFAFA] text-sm font-sans">
             GitHub Annual Contributions
           </span>
-          <span className="text-xs font-medium text-amber-600 dark:text-amber-500 font-mono">
-            {data.total} contributions in the last year
+          <span className="inline-flex items-center gap-1.5 text-xs font-medium text-amber-600 dark:text-amber-500 font-mono">
+            <SlidingNumber value={data.total} />
+            <span>contributions ·</span>
+            <SlidingNumber value={activeDaysCount} />
+            <span>active days</span>
           </span>
         </div>
 
@@ -288,13 +299,18 @@ export default function SocialsAndGithubCalendar() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-[#71717A] dark:text-[#A1A1AA] pt-3 border-t border-[#E4E4E7] dark:border-[#27272A] gap-2">
           <div className="h-5 flex items-center text-xs">
             {inspectedDay ? (
-              <span className="text-[#09090B] dark:text-white font-medium flex items-center gap-2">
+              <span className="text-[#09090B] dark:text-white font-medium flex items-center gap-1.5">
                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-                <span>
-                  {inspectedDay.count === 0
-                    ? `No contributions recorded on ${formatDate(inspectedDay.date)}`
-                    : `${inspectedDay.count} contribution${inspectedDay.count === 1 ? '' : 's'} on ${formatDate(inspectedDay.date)}`}
-                </span>
+                {inspectedDay.count === 0 ? (
+                  <span>No contributions recorded on {formatDate(inspectedDay.date)}</span>
+                ) : (
+                  <span className="inline-flex items-center gap-1">
+                    <SlidingNumber value={inspectedDay.count} className="text-amber-600 dark:text-amber-500 font-semibold" />
+                    <span>
+                      contribution{inspectedDay.count === 1 ? '' : 's'} on {formatDate(inspectedDay.date)}
+                    </span>
+                  </span>
+                )}
               </span>
             ) : (
               <span className="text-[#71717A] dark:text-[#A1A1AA]">
@@ -308,9 +324,11 @@ export default function SocialsAndGithubCalendar() {
               href={profile.links.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline flex items-center gap-1 hover:text-[#09090B] dark:hover:text-white transition-colors"
+              className="flex items-center gap-1 hover:text-[#09090B] dark:hover:text-white transition-colors"
             >
-              <span>@SAJAL-MALHOTRA</span>
+              <InkUnderline>
+                <ScrambleHover text="@SAJAL-MALHOTRA" />
+              </InkUnderline>
               <ArrowUpRight size={11} />
             </a>
 

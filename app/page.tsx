@@ -17,6 +17,7 @@ import CommandPalette from '@/components/ui/CommandPalette';
 import { ToastProvider } from '@/components/ui/ToastProvider';
 import SmoothScroll from '@/components/atelier/SmoothScroll';
 import PullCord from '@/components/kokonutui/pull-cord';
+import { ScrollIndexRail } from '@/components/kokonutui/ScrollIndexRail';
 import { useTheme } from '@/components/theme/ThemeProvider';
 import KonamiEasterEgg from '@/components/ui/KonamiEasterEgg';
 import { projects } from '@/data/projects';
@@ -113,11 +114,15 @@ export default function Home() {
             checked={isLight}
             onCheckedChange={(checked) => {
               playClick();
-              setTheme(checked ? 'light' : 'dark');
+              const x = typeof window !== 'undefined' ? window.innerWidth - 110 : undefined;
+              setTheme(checked ? 'light' : 'dark', x !== undefined ? { x, y: 80 } : undefined);
             }}
             label="Ceiling Lamp"
           />
         </div>
+
+        {/* ── FLOATING LEFT-GUTTER SCROLL INDEX RAIL (2XL+ ONLY) ── */}
+        <ScrollIndexRail />
 
         {/* ── PERSISTENT TOP AMBIENT STATUS NAVIGATION ── */}
         <NavigationHeader

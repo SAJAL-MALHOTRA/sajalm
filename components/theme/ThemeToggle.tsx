@@ -9,9 +9,13 @@ export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   const { playClick, playHover } = useSound();
 
-  const handleToggle = () => {
+  const handleToggle = (e: React.MouseEvent<HTMLButtonElement>) => {
     playClick();
-    toggleTheme();
+    const rect = e.currentTarget.getBoundingClientRect();
+    toggleTheme({
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2,
+    });
   };
 
   const isLight = theme === 'light';

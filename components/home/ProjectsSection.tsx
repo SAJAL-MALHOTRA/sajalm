@@ -8,6 +8,8 @@ import { ArrowUpRight, ChevronDown, Code2, ExternalLink, FileText } from 'lucide
 import { projects, Project } from '@/data/projects';
 import { getAssetPath } from '@/utils/asset';
 import { Disclosure, DisclosureContent, DisclosureTrigger } from '@/components/motion/Disclosure';
+import { Lens } from '@/components/magicui/Lens';
+import { InkUnderline } from '@/components/fancy/InkUnderline';
 
 interface ProjectsSectionProps {
   onOpenProjectModal: (id: string) => void;
@@ -135,27 +137,35 @@ function FlagshipPairfectCard({
                 playClick();
                 onOpenModal();
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-amber-600 dark:text-amber-500 hover:underline cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-amber-600 dark:text-amber-500 cursor-pointer"
             >
-              <span>Architecture Spec</span>
+              <InkUnderline>Architecture Spec</InkUnderline>
               <FileText size={12} />
             </button>
           </div>
         </div>
       </div>
 
-      {/* Right Column: Real Pairfect Screenshot Display (ONLY visual display in Projects) */}
+      {/* Right Column: Real Pairfect Screenshot with Interactive Magnifier Lens (ONLY visual display in Projects) */}
       <div className="lg:col-span-6 min-w-0 w-full">
-        <div className="relative w-full aspect-[16/10] rounded-xl overflow-hidden bg-[#121215] border border-[#E4E4E7] dark:border-[#27272A] group-hover:border-amber-500/40 transition-colors">
-          <Image
-            src={getAssetPath('/projects/real_pairfect.png')}
-            alt="Pairfect live web application screenshot"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 500px"
-            className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.02]"
-          />
-        </div>
+        <Lens
+          zoomFactor={1.65}
+          lensSize={156}
+          badgeLabel="Hover to zoom"
+          ariaLabel="Pairfect live web application interactive zoom preview"
+          className="rounded-xl bg-[#121215] border border-[#E4E4E7] dark:border-[#27272A] group-hover:border-amber-500/40 transition-colors"
+        >
+          <div className="relative w-full aspect-[16/10]">
+            <Image
+              src={getAssetPath('/projects/real_pairfect.png')}
+              alt="Pairfect live web application screenshot"
+              fill
+              priority
+              sizes="(max-width: 1024px) 100vw, 500px"
+              className="object-cover object-top"
+            />
+          </div>
+        </Lens>
       </div>
     </div>
   );
@@ -323,9 +333,9 @@ function EditorialProjectCard({
             playClick();
             onOpenModal();
           }}
-          className="text-xs font-mono text-amber-600 dark:text-amber-500 hover:underline inline-flex items-center gap-1 cursor-pointer shrink-0"
+          className="text-xs font-mono text-amber-600 dark:text-amber-500 inline-flex items-center gap-1 cursor-pointer shrink-0"
         >
-          <span>Full Spec</span>
+          <InkUnderline>Full Spec</InkUnderline>
           <ArrowUpRight size={12} />
         </button>
       </div>

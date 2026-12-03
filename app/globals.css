@@ -54,11 +54,19 @@
   }
 }
 
-/* Smooth View Transitions for theme toggle (Chrome, Safari 18+, Edge) */
+/* Smooth View Transitions for radial theme wipe (Chrome, Safari 18+, Edge) */
 ::view-transition-old(root),
 ::view-transition-new(root) {
-  animation-duration: 180ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
 }
 
 /* Fast, smooth surface transitions without heavy universal * rules */
